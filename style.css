@@ -1,0 +1,5840 @@
+*{
+    margin:0 ;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root{
+    --header-height: 5.5rem; /* default header height (adjusted per viewport with media queries) */
+    --content-width: 90%;
+    --gutter: 1rem;
+}
+
+html{
+    scroll-behavior: smooth;
+}
+
+body{
+    background: rgb(16, 16, 16);
+    padding-top: var(--header-height); /* ensure content isn't hidden under fixed header */
+    -webkit-font-smoothing:antialiased;
+    -moz-osx-font-smoothing:grayscale;
+}
+
+/* Base responsive helpers */
+img, picture, video {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* Make common flex containers wrap to avoid overflow on narrow screens */
+#pic, #mini, #tube1, #tube2, #port-pa {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--gutter);
+}
+
+/* Keep the horizontal scrolling carousel behavior for the team/project scroller */
+.scroll-content {
+    display: flex;
+    flex-wrap: nowrap; /* keep items on one line so animation scroll works */
+    gap: var(--gutter);
+    align-items: center;
+}
+
+/* Respect user preference for reduced motion */
+@media (prefers-reduced-motion: reduce) {
+    .scroll-content {
+        animation: none !important;
+    }
+}
+
+/* Use a content width variable so it's easier to tune globally */
+#content{
+    width: var(--content-width);
+    margin: 0 auto;
+}
+
+/* Reduce header height on very small screens */
+@media (max-width: 480px){
+  :root{ --header-height: 4rem; }
+}
+@media only screen and (min-width:1601px){
+
+    #home{
+    width: 100%;
+    height: 15.3rem;
+    background-color: transparent;
+    color: white;
+}
+
+#fish{
+    height: var(--header-height);
+    width: 100%;
+    background-color: transparent;
+    font-family: "Inter",sans-serif;
+    align-items: center;
+    display: flex;
+    justify-content: center;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 1000;
+
+}
+
+#pas{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 95%;
+    margin: 0 auto;
+    font-size: 1.1rem;
+}
+
+#left-nav{
+    min-width: 22%;
+    height: auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    
+
+}
+#topper a{
+    text-decoration: none;
+    color: white;
+    font-size: 2.4rem;
+    transition: all 20s ease-in-out;
+}
+#logo{
+    font-size: 2.4rem;
+}
+
+#left-nav button{
+    min-height: 2.2rem;
+    border-radius: 1.6rem;
+    min-width: auto;
+    padding: 0.45rem 0.9rem; /* use padding instead of percent widths */
+    font-size: 1.05rem;
+    background: transparent;
+    border: 0.1px solid rgb(107, 135, 240);
+    color: rgb(107, 135, 240) ;
+    transition: 0.2s ease-in;
+
+}
+
+
+#left-nav button:hover{
+    border-radius: 0.5rem;
+    background: rgb(250, 249, 249);
+    border: 0.1px solid white;
+    cursor: pointer;
+    color: rgb(10, 10, 10);
+    transform: translateY(-1px);
+    box-shadow: 0 2px 6px rgba(0,0,0,0.12);
+}
+
+.menu{
+    font-size: 35px;
+    width: 20%;
+    margin-bottom: 0.5rem;
+    display: inline-block;
+    transform: scale(1.3, 1);
+    cursor: pointer;
+}
+
+
+#content{
+    width: 90%;
+    margin: 0 auto;
+    font-family: "Inter",sans-serif;
+    color: white;
+}
+
+#tex{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 39%;
+    height: 1rem;
+    
+}
+
+#tex a{
+    color: rgb(231, 231, 231);
+    text-decoration: none;
+}
+
+#tex a:hover{
+    color: rgba(38, 131, 252, 0.945) ;
+    cursor: pointer;
+}
+
+#tex span{
+    margin-left: 1rem;
+}
+#tex-s{
+    color: rgb(164, 164, 164);
+    letter-spacing: 4.2px;
+    margin: 3.5rem 0 0 0;
+}
+
+#tex-t{
+    width: 60%;
+    font-size: 5rem;
+    margin: 1.3rem 0 0 0;
+    line-height: 4.9rem;
+}
+#tex-t span{
+    color:rgba(38, 131, 252, 0.945)  ;
+}
+
+#pic{
+    
+    margin-top: 4.9rem ;
+    height: 33.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+#pic1{
+    width: 47%;
+    height: 37rem;
+    
+}
+
+#pic1 img{
+    width: 100%;
+    height: 100%;
+    border-radius: 0.5rem;
+}
+
+#pic2{
+    width: 23.6%;
+    height: 37rem;
+    
+    
+}
+
+#pic2-ch1{
+    height: 17rem;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+     
+}
+
+#pic2-ch1 img{
+    width: 100%;
+    height: 100%;
+    border-radius: 0.5rem;
+    transform: rotate(25deg)scale(2.3, 2);
+}
+
+#pic2-ch2{
+    height: 18rem;
+    width: 100%;
+     margin-top: 2.3rem;
+     display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+     
+}
+
+#pic2-ch2 img{
+    width: 100%;
+    height: 100%;
+    border-radius: 0.5rem;
+    transform: scale(1.4, 1);
+}
+
+#pic3{
+    width: 23.6%;
+    height: 37rem;
+    
+}
+#pic3 img{
+    width: 100%;
+    height: 100%;
+    border-radius: 0.5rem;
+    transform: scale(1, 1);
+}
+
+
+#rea{
+    width: 67%;
+    margin-top: 7rem;
+    font-size: 1.5rem;
+    line-height: 1.9rem;
+
+}
+
+
+#mini{
+    width: 100%;
+    height: auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 8rem;
+}
+
+#para{
+    width: 85%;
+    margin: 0 auto;
+}
+.larg{
+    font-size: 2rem;
+    width: 85%;
+    line-height: 2.5rem;
+    margin: 0.8rem 0 0 0;
+}
+
+.larg-p{
+    margin: 1.5rem 0 0 0;
+    font-size: 1.1rem;
+    line-height:1.5rem ;
+}
+
+#mini1{
+    height: 28.5rem;
+    width: 31.4%;
+    border-radius: 0.5rem;
+    background: rgb(22, 22, 22);
+    
+   
+}
+
+#mini1 span{
+    font-size: 5rem;
+    color:rgba(38, 131, 252, 0.945) ;
+}
+#mini1 button, #mini2 button, #mini3 button {
+    margin: 2rem 0 0 0;
+    height:2.1rem;
+    font-family: "Inter", sans-serif;
+    font-size: 1.1rem;
+    width:43% ;
+    border-radius: 1rem;
+    color: white;
+    background: rgb(14, 14, 14);
+    border: 1px solid white;
+    transition: 0.2s ease;
+}
+
+#mini1 button:hover, #mini2 button:hover, #mini3 button:hover{
+    cursor: pointer;
+    border-radius: 0.5rem;
+    background: rgba(255, 255, 255, 0.235);
+}
+#mini1 a, #mini2 a, #mini3 a{
+    text-decoration: none;
+    color: white;
+}
+
+#mini2{
+    height: 28.5rem;
+    width: 31.4%;
+    border-radius: 0.5rem;
+    background: rgb(22, 22, 22);
+}
+
+#mini2 span{
+    font-size: 5rem;
+    color:rgba(38, 131, 252, 0.945) ;
+}
+
+
+
+#mini3{
+    height: 28.5rem;
+    width: 31.4%;
+    border-radius: 0.5rem;
+    background: rgb(22, 22, 22);
+}
+
+#mini3 span{
+    font-size: 5rem;
+    color:rgba(38, 131, 252, 0.945) ;
+}
+
+
+#prisca{
+    width: 100%;
+    margin-top: 13rem;
+}
+
+.read{
+    font-size: 2.9rem;
+    width: 45%;
+}
+.hood{
+    font-size: 1.1rem;
+    width: 51%;
+    margin: 2rem 0 0 0;
+    line-height: 1.7rem;
+
+}
+
+#tube{
+    width: 100%;
+    height: auto;
+    margin:3rem 0 0 0;
+}
+
+#tube1{
+    height: 20rem;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+}
+
+#tubech1, #tubech2{
+    height: 17rem;
+    width: 30.9%;
+    
+}
+
+#tube2{
+    height: 20rem;
+    width: 100%;
+    margin: 1.5rem 0 0 0;
+    display: flex;
+    justify-content: space-between;
+}
+
+#tubech1 span, #tubech2 span{
+    font-size: 5rem;
+    color:rgba(38, 131, 252, 0.945) ;
+}
+.grt, .gry{
+    font-size: 1.6rem;
+    width: 100%;
+}
+
+.grt1, .grty2{
+    font-size: 1.1rem;
+    width: 101%;
+    margin: 1.3rem 0 0 0;
+    line-height: 1.7rem;
+}
+
+#blue{
+    height: 11.5rem;
+    border-radius: 0.5rem;
+    background-color: rgba(38, 131, 252, 0.945);
+    display: flex;
+    justify-content: space-between;
+    margin: 7rem 0 0  0;
+    
+    
+}
+
+#blue1{
+    height:7rem ;
+    width: 80%;
+    margin:3rem 0 0 2.5rem;
+    
+}
+
+.tit{
+    font-size: 2.4rem;
+    margin: 0 0 1rem 0;
+}
+.tit1{
+    font-size: 1.1rem;
+    color: whitesmoke;
+    font-weight: 200;
+}
+.bluebttn{
+    min-height: 2.1rem;
+    border-radius: 1.6rem;
+    min-width: 45%;
+    font-size: 1.1rem;
+    background: transparent;
+    border: 0.1px solid rgb(248, 248, 248);
+    color: white ;
+    transition: 0.4s ease-in;
+    margin: 4.7rem 0 0 7.5rem;
+
+}
+
+
+.bluebttn:hover{
+    min-height: 2.2rem;
+    border-radius: 0.5rem;
+    width: 45%;
+    font-size: 1.1rem;
+    background: rgba(250, 249, 249, 0.073);
+    border: 0.1px solid white;
+    cursor: pointer;
+    color: white;
+
+
+}
+
+#blue2{
+    height:11rem ;
+    width: 30%;
+}
+
+#larf{
+    width:100%;
+    margin: 3rem  0 1rem 0;
+}
+
+#frog{
+    margin: 0 auto;
+}
+.emma{
+    font-size: 5.5rem;
+}
+
+   .faq-section {
+  max-width: 100%;
+  margin: 5rem auto;
+  font-family: Arial, sans-serif;
+  
+}
+
+.faq {
+  
+  
+ 
+ border-radius: 6px;
+ padding: 15px;
+ cursor: pointer;
+ margin-bottom: 15px;
+ background:#3b3a3a28;
+ box-shadow: 0 2px 6px rgba(0 0 0 0.08);
+
+ overflow: hidden;
+ 
+  
+  
+}
+
+.faq-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 4.5rem;
+  padding: 0 15px;
+  cursor: pointer;
+  
+  
+  
+}
+
+.arrow {
+  transition: transform 0.3s ease;
+  font-size: 2rem;
+  color:rgba(38, 131, 252, 0.945) ;
+}
+
+.faq-content {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.4s ease, opacity 0.3s ease;
+  color: #fbfafa;
+  padding:  0 15px; /* no padding when hidden */
+  opacity: 0;
+  padding: 0 15px;
+  width: 70%;
+  font-size: 1.1rem;
+  
+  
+  
+  
+}
+
+.faq-content p {
+    margin: 10px 0;
+    color: #fbfafa;
+}
+
+.faq.active .faq-content {
+ opacity: 1;
+ max-height: 200px;
+}
+
+.faq.active .arrow {
+  transform: rotate(180deg); /* ▼ rotates to ▲ */
+}
+
+#pro{
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+#pro1{
+    font-size: 3rem;
+    width: 45%;
+}
+#pro2{
+    font-size: 1.1rem;
+    width: 47%;
+}
+
+#port{
+    margin: 5rem 0 0 0;
+}
+
+#port-pa{
+width: 100%;
+display: flex;
+justify-content: space-between;
+align-items: center;
+}
+
+#pa1, #pa2, #pa3{
+
+    width: 30.5%;
+    height: 13rem;
+    border: 0.1rem dotted blue;
+    border-radius: 0.5rem;
+}
+
+#pa1 img{
+    width: 100%;
+    height: 100%;
+    border-radius: 0.5rem;
+}
+
+#pa1 a{
+    color: white;
+    text-decoration: none;
+    font-size: 1.2rem;
+    margin: 2rem 0 0 0;
+}
+
+#pa1 a:active{
+    color: white ;
+    cursor: pointer;
+    text-decoration: underline;
+}
+#teem{
+    margin: 3rem 0 0 0;
+    width: 100%;
+}
+
+#much{
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    margin: 0 auto;
+}
+
+#slap{
+    width: 40%;
+    font-size: 2.4rem;
+}
+
+#pay1{
+    width: 49%;
+    line-height: 1.5rem;
+    font-size: 1.1rem;
+
+}
+
+#crop{
+    color: #fbfafa;
+}
+
+
+.job{
+    margin: 0.4rem 0 0.4rem 0;
+    color: #646464;
+}
+
+    .scroll-container {
+      width: 100%;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      background: #00000000;
+      padding: 20px 0;
+      margin: 9rem  0 0 0;
+       height: 17rem;
+    }
+
+    .scroll-content {
+      display: flex;
+      animation: scroll-right 25s linear infinite;
+      color: #fbfafa;
+     
+      
+    }
+
+    #crop img{
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        border-radius: 12px;
+    }
+    
+
+    .scroll-content #crop{
+      width: 320px;
+      max-width: 30vw; /* responsive sizing */
+      height: 13rem;
+      margin-right: 30px;
+      border-radius: 12px;
+      
+      object-fit: cover;
+    }
+
+    @keyframes scroll-right {
+      from {
+        transform: translateX(-65%);
+      }
+      to {
+        transform: translateX(2%);
+      }
+    }
+
+    /* Make it slower or faster depending on screen width */
+    @media (max-width: 768px) {
+      .scroll-content {
+        animation-duration: 35s;
+      }
+    }
+
+    @media (min-width: 1200px) {
+      .scroll-content {
+        animation-duration: 20s;
+      }
+    }
+
+
+    #logotxt{
+        width: 100%;
+        height: auto;
+        margin: 12rem 0 0 0;
+    }
+
+    #war{
+        width: 100%;
+        margin: 0 auto;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    #war h1 {
+      
+      font-size: 72px;
+      letter-spacing: 0.2rem;
+      text-transform: uppercase;
+      color: white; /* base gray color */
+      position: relative;
+      overflow: hidden;
+    }
+
+    #war h1::before {
+      content: attr(data-text);
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(
+        to right,
+        transparent 0%,
+        rgb(243, 233, 179) 40%,
+        
+        transparent 100%
+      );
+      background-size: 200% 100%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: shine 6s linear infinite alternate;
+    }
+
+    @keyframes shine {
+      0% { background-position: 200% 0; }
+     
+    }
+
+#foottop{
+    margin: 7rem 0 0 0;
+    width: 100%;
+    height: 22.5rem ;
+    border-bottom: 1px solid rgb(105, 104, 104);
+}
+
+#foottop1{
+    
+    width: 100%;
+    height: auto;
+    display: flex;
+    justify-content: space-between;
+}
+
+#foot{
+    width: 30%;
+    height: auto;
+   
+}
+.ril{
+    font-size: 1.1rem;
+    letter-spacing: 0.2rem;
+    color: #8b8a8a;
+    margin-bottom: 2rem;
+}
+.ril:hover{
+     color: #8b8a8a;
+}
+
+
+#foot p{
+    font-size: 1.1rem;
+    margin:0 0 0.9rem 0;
+}
+
+#secondfoot{
+    margin: 4rem 0 7rem 0;
+}
+#chick{
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    margin: 0 0 1rem 0;
+    
+}
+
+#chick a{
+    color: rgb(220, 220, 220);
+    font-size: 14px;
+}
+#chick2{
+    font-size: 14px;
+    margin: 0 0 0 2rem;
+    color: #d1d0d0;
+}
+#chick a:hover{
+     color: rgb(107, 135, 240);
+}
+
+#bird{
+    margin: 0 0 0 49rem;
+    
+}
+
+#foot p:hover{
+    cursor: pointer;
+    color: rgb(107, 135, 240);
+}
+
+#bish{
+    display: none;
+}
+
+}
+
+
+@media only screen and (min-width:1201px) and (max-width:1600px){
+    
+#home{
+    width: 100%;
+    height: 15.3rem;
+    background-color: transparent;
+    color: white;
+}
+
+#fish{
+    height: var(--header-height);
+    width: 100%;
+    background-color: transparent;
+    font-family: "Inter",sans-serif;
+    align-items: center;
+    display: flex;
+    justify-content: center;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 1000;
+
+}
+
+#pas{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 95%;
+    margin: 0 auto;
+    font-size: 1.1rem;
+}
+
+#left-nav{
+    min-width: 22%;
+    height: auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    
+
+}
+#topper a{
+    text-decoration: none;
+    color: white;
+    font-size: 2.4rem;
+    transition: all 20s ease-in-out;
+}
+#logo{
+    font-size: 2.4rem;
+}
+
+#left-nav button{
+    min-height: 2.2rem;
+    border-radius: 1.6rem;
+    min-width: auto;
+    padding: 0.45rem 0.9rem;
+    font-size: 0.95rem;
+    background: transparent;
+    border: 0.1px solid white;
+    color: rgb(212, 211, 211);
+    transition: 0.2s ease-in;
+
+}
+
+
+#left-nav button:hover{
+    border-radius: 0.5rem;
+    background: rgb(250, 249, 249);
+    border: 0.1px solid white;
+    cursor: pointer;
+    color: rgb(10, 10, 10);
+    transform: translateY(-1px);
+    box-shadow: 0 2px 6px rgba(0,0,0,0.12);
+}
+
+.menu{
+    font-size: 35px;
+    width: 20%;
+    margin-bottom: 0.5rem;
+    display: inline-block;
+    transform: scale(1.3, 1);
+    cursor: pointer;
+}
+
+
+#content{
+    width: 90%;
+    margin: 0 auto;
+    font-family: "Inter",sans-serif;
+    color: white;
+}
+
+#tex{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 39%;
+    height: 1rem;
+    
+}
+
+#tex a{
+    color: rgb(231, 231, 231);
+    text-decoration: none;
+}
+
+#tex a:hover{
+    color: rgba(38, 131, 252, 0.945) ;
+    cursor: pointer;
+}
+
+#tex span{
+    margin-left: 1rem;
+}
+#tex-s{
+    color: rgb(164, 164, 164);
+    letter-spacing: 4.2px;
+    margin: 3.5rem 0 0 0;
+}
+
+#tex-t{
+    width: 60%;
+    font-size: 5rem;
+    margin: 1.3rem 0 0 0;
+    line-height: 4.9rem;
+}
+#tex-t span{
+    color:rgba(38, 131, 252, 0.945)  ;
+}
+
+#pic{
+    
+    margin-top: 4.9rem ;
+    height: 33.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+#pic1{
+    width: 47%;
+    height: 33.4rem;
+    
+}
+
+#pic1 img{
+    width: 100%;
+    height: 100%;
+    border-radius: 0.5rem;
+    object-fit: cover;
+}
+
+#pic2{
+    width: 23.6%;
+    height: 33.4rem;
+    
+    
+}
+
+#pic2-ch1{
+    height: 15.5rem;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+     
+}
+
+#pic2-ch1 img{
+    width: 100%;
+    height: 100%;
+    border-radius: 0.5rem;
+    object-fit: cover;
+}
+
+#pic2-ch2{
+    height: 15.5rem;
+    width: 100%;
+     margin-top: 2.3rem;
+     display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+     
+}
+
+#pic2-ch2 img{
+    width: 100%;
+    height: 100%;
+    border-radius: 0.5rem;
+    transform: scale(1.4, 1);
+    
+}
+
+#pic3{
+    width: 23.6%;
+    height: 33.4rem;
+    
+    
+}
+#pic3 img{
+    width: 100%;
+    background: black;
+    height: 100%;
+    border-radius: 0.5rem;
+    transform: scale(1, 1);
+}
+
+
+#rea{
+    width: 67%;
+    margin-top: 7rem;
+    font-size: 1.5rem;
+    line-height: 1.9rem;
+
+}
+
+
+#mini{
+    width: 100%;
+    height: auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 8rem;
+}
+
+#para{
+    width: 85%;
+    margin: 0 auto;
+}
+.larg{
+    font-size: 2rem;
+    width: 85%;
+    line-height: 2.5rem;
+    margin: 0.8rem 0 0 0;
+}
+
+.larg-p{
+    margin: 1.5rem 0 0 0;
+    font-size: 1.1rem;
+    line-height:1.5rem ;
+}
+
+#mini1{
+    height: 28.5rem;
+    width: 31.4%;
+    border-radius: 0.5rem;
+    background: rgb(22, 22, 22);
+    
+   
+}
+
+#mini1 span{
+    font-size: 5rem;
+    color:rgba(38, 131, 252, 0.945) ;
+}
+#mini1 button, #mini2 button, #mini3 button {
+    margin: 2rem 0 0 0;
+    height:2.1rem;
+    font-family: "Inter", sans-serif;
+    font-size: 1.1rem;
+    width:43% ;
+    border-radius: 1rem;
+    color: white;
+    background: rgb(14, 14, 14);
+    border: 1px solid white;
+    transition: 0.2s ease;
+}
+
+#mini1 button:hover, #mini2 button:hover, #mini3 button:hover{
+    cursor: pointer;
+    border-radius: 0.5rem;
+    background: rgba(255, 255, 255, 0.235);
+}
+#mini1 a, #mini2 a, #mini3 a{
+    text-decoration: none;
+    color: white;
+}
+
+#mini2{
+    height: 28.5rem;
+    width: 31.4%;
+    border-radius: 0.5rem;
+    background: rgb(22, 22, 22);
+}
+
+#mini2 span{
+    font-size: 5rem;
+    color:rgba(38, 131, 252, 0.945) ;
+}
+
+
+
+#mini3{
+    height: 28.5rem;
+    width: 31.4%;
+    border-radius: 0.5rem;
+    background: rgb(22, 22, 22);
+}
+
+#mini3 span{
+    font-size: 5rem;
+    color:rgba(38, 131, 252, 0.945) ;
+}
+
+
+#prisca{
+    width: 100%;
+    margin-top: 13rem;
+}
+
+.read{
+    font-size: 2.9rem;
+    width: 45%;
+}
+.hood{
+    font-size: 1.1rem;
+    width: 51%;
+    margin: 2rem 0 0 0;
+    line-height: 1.7rem;
+
+}
+
+#tube{
+    width: 100%;
+    height: auto;
+    margin:3rem 0 0 0;
+}
+
+#tube1{
+    height: 20rem;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+}
+
+#tubech1, #tubech2{
+    height: 17rem;
+    width: 30.9%;
+    
+}
+
+#tube2{
+    height: 20rem;
+    width: 100%;
+    margin: 1.5rem 0 0 0;
+    display: flex;
+    justify-content: space-between;
+}
+
+#tubech1 span, #tubech2 span{
+    font-size: 5rem;
+    color:rgba(38, 131, 252, 0.945) ;
+}
+.grt, .gry{
+    font-size: 1.6rem;
+    width: 100%;
+}
+
+.grt1, .grty2{
+    font-size: 1.1rem;
+    width: 101%;
+    margin: 1.3rem 0 0 0;
+    line-height: 1.7rem;
+}
+
+#blue{
+    height: 11.5rem;
+    border-radius: 0.5rem;
+    background-color: rgba(38, 131, 252, 0.945);
+    display: flex;
+    justify-content: space-between;
+    margin: 7rem 0 0  0;
+    
+    
+}
+
+#blue1{
+    height:7rem ;
+    width: 80%;
+    margin:3rem 0 0 2.5rem;
+    
+}
+
+.tit{
+    font-size: 2.4rem;
+    margin: 0 0 1rem 0;
+}
+.tit1{
+    font-size: 1.1rem;
+    color: whitesmoke;
+    font-weight: 200;
+}
+.bluebttn{
+    min-height: 2.1rem;
+    border-radius: 1.6rem;
+    min-width: 45%;
+    font-size: 1.1rem;
+    background: transparent;
+    border: 0.1px solid rgb(248, 248, 248);
+    color: white ;
+    transition: 0.4s ease-in;
+    margin: 4.7rem 0 0 7.5rem;
+
+}
+
+
+.bluebttn:hover{
+    min-height: 2.2rem;
+    border-radius: 0.5rem;
+    width: 45%;
+    font-size: 1.1rem;
+    background: rgba(250, 249, 249, 0.073);
+    border: 0.1px solid white;
+    cursor: pointer;
+    color: white;
+
+
+}
+
+#blue2{
+    height:11rem ;
+    width: 30%;
+}
+
+#larf{
+    width:100%;
+    margin: 3rem  0 1rem 0;
+}
+
+#frog{
+    margin: 0 auto;
+}
+.emma{
+    font-size: 5.5rem;
+}
+
+   .faq-section {
+  max-width: 100%;
+  margin: 5rem auto;
+  font-family: Arial, sans-serif;
+  
+}
+
+.faq {
+  
+  
+ 
+ border-radius: 6px;
+ padding: 15px;
+ cursor: pointer;
+ margin-bottom: 15px;
+ background:#3b3a3a28;
+ box-shadow: 0 2px 6px rgba(0 0 0 0.08);
+
+ overflow: hidden;
+ 
+  
+  
+}
+
+.faq-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 4.5rem;
+  padding: 0 15px;
+  cursor: pointer;
+  
+  
+  
+}
+
+.arrow {
+  transition: transform 0.3s ease;
+  font-size: 2rem;
+  color:rgba(38, 131, 252, 0.945) ;
+}
+
+.faq-content {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.4s ease, opacity 0.3s ease;
+  color: #fbfafa;
+  padding:  0 15px; /* no padding when hidden */
+  opacity: 0;
+  padding: 0 15px;
+  width: 70%;
+  font-size: 1.1rem;
+  
+  
+  
+  
+}
+
+.faq-content p {
+    margin: 10px 0;
+    color: #fbfafa;
+}
+
+.faq.active .faq-content {
+ opacity: 1;
+ max-height: 200px;
+}
+
+.faq.active .arrow {
+  transform: rotate(180deg); /* ▼ rotates to ▲ */
+}
+
+#pro{
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+#pro1{
+    font-size: 3rem;
+    width: 45%;
+}
+#pro2{
+    font-size: 1.1rem;
+    width: 47%;
+}
+
+#port{
+    margin: 5rem 0 0 0;
+}
+
+#port-pa{
+width: 100%;
+display: flex;
+justify-content: space-between;
+align-items: center;
+}
+
+#pa1, #pa2, #pa3{
+
+    width: 30.5%;
+    height: 13rem;
+    
+    border-radius: 0.5rem;
+}
+
+#pa1 img{
+    width: 100%;
+    height: 100%;
+    border-radius: 0.5rem;
+}
+
+#pa1 a{
+    color: white;
+    text-decoration: none;
+    font-size: 1.2rem;
+    margin: 2rem 0 0 0;
+}
+
+#pa1 a:active{
+    color: white ;
+    cursor: pointer;
+    text-decoration: underline;
+}
+#pa2 img{
+    width: 100%;
+    height: 100%;
+    border-radius: 0.5rem;
+}
+
+#pa2 a{
+    color: white;
+    text-decoration: none;
+    font-size: 1.2rem;
+    margin: 2rem 0 0 0;
+}
+
+#pa2 a:active{
+    color: white ;
+    cursor: pointer;
+    text-decoration: underline;
+}
+#teem{
+    margin: 3rem 0 0 0;
+    width: 100%;
+}
+
+#much{
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    margin: 0 auto;
+}
+
+#slap{
+    width: 40%;
+    font-size: 2.4rem;
+}
+
+#pay1{
+    width: 49%;
+    line-height: 1.5rem;
+    font-size: 1.1rem;
+
+}
+
+#crop{
+    color: #fbfafa;
+}
+
+
+.job{
+    margin: 0.4rem 0 0.4rem 0;
+    color: #646464;
+}
+
+    .scroll-container {
+      width: 100%;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      background: #00000000;
+      padding: 20px 0;
+      margin: 9rem  0 0 0;
+       height: 20rem;
+    }
+
+    .scroll-content {
+      display: flex;
+      animation: scroll-right 25s linear infinite;
+      color: #fbfafa;
+     
+      
+    }
+
+    #crop img{
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        border-radius: 12px;
+    }
+    
+
+    .scroll-content #crop{
+      width: 320px;
+      max-width: 30vw; /* responsive sizing */
+      height: 13rem;
+      margin-right: 30px;
+      border-radius: 12px;
+      
+      object-fit: cover;
+    }
+
+    @keyframes scroll-right {
+      from {
+        transform: translateX(-65%);
+      }
+      to {
+        transform: translateX(2%);
+      }
+    }
+
+    /* Make it slower or faster depending on screen width */
+    @media (max-width: 768px) {
+      .scroll-content {
+        animation-duration: 35s;
+      }
+    }
+
+    @media (min-width: 1200px) {
+      .scroll-content {
+        animation-duration: 20s;
+      }
+    }
+
+
+    #logotxt{
+        width: 100%;
+        height: auto;
+        margin: 12rem 0 0 0;
+    }
+
+    #war{
+        width: 100%;
+        margin: 0 auto;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    #war h1 {
+      
+      font-size: 72px;
+      letter-spacing: 0.2rem;
+      text-transform: uppercase;
+      color: white; /* base gray color */
+      position: relative;
+      overflow: hidden;
+    }
+
+    #war h1::before {
+      content: attr(data-text);
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(
+        to right,
+        transparent 0%,
+        rgb(243, 233, 179) 40%,
+        
+        transparent 100%
+      );
+      background-size: 200% 100%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: shine 6s linear infinite alternate;
+    }
+
+    @keyframes shine {
+      0% { background-position: 200% 0; }
+     
+    }
+
+#foottop{
+    margin: 7rem 0 0 0;
+    width: 100%;
+    height: 22.5rem ;
+    border-bottom: 1px solid rgb(105, 104, 104);
+}
+
+#foottop1{
+    
+    width: 100%;
+    height: auto;
+    display: flex;
+    justify-content: space-between;
+}
+
+#foot{
+    width: 30%;
+    height: auto;
+   
+}
+.ril{
+    font-size: 1.1rem;
+    letter-spacing: 0.2rem;
+    color: #8b8a8a;
+    margin-bottom: 2rem;
+}
+.ril:hover{
+     color: #8b8a8a;
+}
+
+
+#foot p{
+    font-size: 1.1rem;
+    margin:0 0 0.9rem 0;
+}
+
+#secondfoot{
+    margin: 4rem 0 7rem 0;
+}
+#chick{
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    margin: 0 0 1rem 0;
+    
+}
+
+#chick a{
+    color: rgb(220, 220, 220);
+    font-size: 14px;
+}
+#chick2{
+    font-size: 14px;
+    margin: 0 0 0 2rem;
+    color: #d1d0d0;
+}
+#chick a:hover{
+     color: rgb(107, 135, 240);
+}
+
+#bird{
+    margin: 0 0 0 49rem;
+    
+}
+
+#foot p:hover{
+    cursor: pointer;
+    color: rgb(107, 135, 240);
+}
+
+#bish{
+    display: none;
+}
+    
+
+}
+
+@media only screen and (min-width:1025px) and (max-width:1200px){
+
+ 
+    #home{
+    width: 100%;
+    height: 15.3rem;
+    background-color: transparent;
+    color: white;
+}
+
+#fish{
+    height: var(--header-height);
+    width: 100%;
+    background-color: transparent;
+    font-family: "Inter",sans-serif;
+    align-items: center;
+    display: flex;
+    justify-content: center;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 1000;
+
+}
+
+#pas{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 95%;
+    margin: 0 auto;
+    font-size: 1.1rem;
+}
+
+#left-nav{
+    min-width: 30%;
+    height: auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    
+
+}
+#topper a{
+    text-decoration: none;
+    color: white;
+    font-size: 2.4rem;
+    transition: all 20s ease-in-out;
+}
+#logo{
+    font-size: 2.4rem;
+}
+
+#left-nav button{
+    min-height: 2.1rem;
+    border-radius: 1.6rem;
+    min-width: auto;
+    padding: 0.4rem 0.9rem;
+    font-size: 1rem;
+    background: transparent;
+    border: 0.1px solid white;
+    color: rgb(212, 211, 211);
+    transition: 0.2s ease-in;
+
+}
+
+
+#left-nav button:hover{
+    border-radius: 0.5rem;
+    background: rgb(250, 249, 249);
+    border: 0.1px solid white;
+    cursor: pointer;
+    color: rgb(10, 10, 10);
+    transform: translateY(-1px);
+    box-shadow: 0 2px 6px rgba(0,0,0,0.12);
+}
+
+.menu{
+    font-size: 35px;
+    width: 20%;
+    margin-bottom: 0.5rem;
+    display: inline-block;
+    transform: scale(1.3, 1);
+    cursor: pointer;
+}
+
+
+#content{
+    width: 90%;
+    margin: 0 auto;
+    font-family: "Inter",sans-serif;
+    color: white;
+}
+
+#tex{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 45%;
+    height: 1rem;
+    
+}
+
+#tex a{
+    color: rgb(231, 231, 231);
+    text-decoration: none;
+}
+
+#tex a:hover{
+    color: rgba(38, 131, 252, 0.945) ;
+    cursor: pointer;
+}
+
+#tex span{
+    margin-left: 1rem;
+}
+#tex-s{
+    color: rgb(164, 164, 164);
+    letter-spacing: 4.2px;
+    margin: 3.5rem 0 0 0;
+}
+
+#tex-t{
+    width: 70%;
+    font-size: 5rem;
+    margin: 1.3rem 0 0 0;
+    line-height: 4.9rem;
+}
+#tex-t span{
+    color:rgba(38, 131, 252, 0.945)  ;
+}
+
+#pic{
+    
+    margin-top: 4.9rem ;
+    height: 32rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+#pic1{
+    width: 47%;
+    height: 32rem;
+    
+}
+
+#pic1 img{
+    width: 100%;
+    height: 100%;
+    border-radius: 0.5rem;
+}
+
+#pic2{
+    width: 23.6%;
+    height: 32rem;
+    
+    
+}
+
+#pic2-ch1{
+    height: 14rem;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+     
+}
+
+#pic2-ch1 img{
+    width: 100%;
+    height: 100%;
+    border-radius: 0.5rem;
+    transform: rotate(25deg)scale(2.3, 2);
+}
+
+#pic2-ch2{
+    height: 15.5rem;
+    width: 100%;
+     margin-top: 2.3rem;
+     display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+     
+}
+
+#pic2-ch2 img{
+    width: 100%;
+    height: 100%;
+    border-radius: 0.5rem;
+    transform: scale(1.4, 1);
+}
+
+#pic3{
+    width: 24%;
+    height: 32rem;
+    
+}
+#pic3 img{
+    width: 110%;
+    height: 100%;
+    border-radius: 0.5rem;
+    transform: scale(1, 1);
+}
+
+
+#rea{
+    width: 70%;
+    margin-top: 7rem;
+    font-size: 1.5rem;
+    line-height: 1.9rem;
+
+}
+
+
+#mini{
+    width: 100%;
+    height: auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 8rem;
+}
+
+#para{
+    width: 85%;
+    margin: 0 auto;
+}
+.larg{
+    font-size: 2rem;
+    width: 100%;
+    line-height: 2.5rem;
+    margin: 0.8rem 0 0 0;
+}
+
+.larg-p{
+    margin: 1.5rem 0 0 0;
+    font-size: 1.1rem;
+    line-height:1.5rem ;
+}
+
+#mini1{
+    height: 28.5rem;
+    width: 31.5%;
+    border-radius: 0.5rem;
+    background: rgb(22, 22, 22);
+    
+   
+}
+
+#mini1 span{
+    font-size: 5rem;
+    color:rgba(38, 131, 252, 0.945) ;
+}
+#mini1 button, #mini2 button, #mini3 button {
+    margin: 2rem 0 0 0;
+    height:2.1rem;
+    font-family: "Inter", sans-serif;
+    font-size: 1.1rem;
+    width:55% ;
+    border-radius: 1rem;
+    color: white;
+    background: rgb(14, 14, 14);
+    border: 1px solid white;
+    transition: 0.2s ease;
+}
+
+#mini1 button:hover, #mini2 button:hover, #mini3 button:hover{
+    cursor: pointer;
+    border-radius: 0.5rem;
+    background: rgba(255, 255, 255, 0.235);
+}
+#mini1 a, #mini2 a, #mini3 a{
+    text-decoration: none;
+    color: white;
+}
+
+#mini2{
+    height: 28.5rem;
+    width: 31.4%;
+    border-radius: 0.5rem;
+    background: rgb(22, 22, 22);
+}
+
+#mini2 span{
+    font-size: 5rem;
+    color:rgba(38, 131, 252, 0.945) ;
+}
+
+
+
+#mini3{
+    height: 28.5rem;
+    width: 31.4%;
+    border-radius: 0.5rem;
+    background: rgb(22, 22, 22);
+}
+
+#mini3 span{
+    font-size: 5rem;
+    color:rgba(38, 131, 252, 0.945) ;
+}
+
+
+#prisca{
+    width: 100%;
+    margin-top: 13rem;
+}
+
+.read{
+    font-size: 2.9rem;
+    width: 50%;
+}
+.hood{
+    font-size: 1.1rem;
+    width: 51%;
+    margin: 2rem 0 0 0;
+    line-height: 1.7rem;
+
+}
+
+#tube{
+    width: 100%;
+    height: auto;
+    margin:3rem 0 0 0;
+}
+
+#tube1{
+    height: 20rem;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    margin: 0 0 4rem 0;
+}
+
+#tubech1, #tubech2{
+    height: 17rem;
+    width: 30.9%;
+    
+}
+
+#tube2{
+    height: 20rem;
+    width: 100%;
+    margin: 1.5rem 0 0 0;
+    display: flex;
+    justify-content: space-between;
+}
+
+#tubech1 span, #tubech2 span{
+    font-size: 5rem;
+    color:rgba(38, 131, 252, 0.945) ;
+}
+.grt, .gry{
+    font-size: 1.6rem;
+    width: 100%;
+    
+}
+
+.grt1, .grty2{
+    font-size: 1.1rem;
+    width: 101%;
+    margin: 1.3rem 0 0 0;
+    line-height: 1.7rem;
+}
+
+#blue{
+    height: 11.5rem;
+    border-radius: 0.5rem;
+    background-color: rgba(38, 131, 252, 0.945);
+    display: flex;
+    justify-content: space-between;
+    margin: 7rem 0 0  0;
+    
+    
+}
+
+#blue1{
+    height:7rem ;
+    width: 80%;
+    margin:3rem 0 0 2.5rem;
+    
+}
+
+.tit{
+    font-size: 2.4rem;
+    margin: 0 0 1rem 0;
+}
+.tit1{
+    font-size: 1.1rem;
+    color: whitesmoke;
+    font-weight: 200;
+}
+.bluebttn{
+    min-height: 2.1rem;
+    border-radius: 1.6rem;
+    min-width: 45%;
+    font-size: 1.1rem;
+    background: transparent;
+    border: 0.1px solid rgb(248, 248, 248);
+    color: white ;
+    transition: 0.4s ease-in;
+    margin: 4.7rem 0 0 7.5rem;
+
+}
+
+
+.bluebttn:hover{
+    min-height: 2.2rem;
+    border-radius: 0.5rem;
+    width: 45%;
+    font-size: 1.1rem;
+    background: rgba(250, 249, 249, 0.073);
+    border: 0.1px solid white;
+    cursor: pointer;
+    color: white;
+
+
+}
+
+#blue2{
+    height:11rem ;
+    width: 45%;
+}
+
+#larf{
+    width:100%;
+    margin: 3rem  0 1rem 0;
+}
+
+#frog{
+    margin: 0 auto;
+}
+.emma{
+    font-size: 5.3rem;
+}
+
+   .faq-section {
+  max-width: 100%;
+  margin: 5rem auto;
+  font-family: Arial, sans-serif;
+  
+}
+
+.faq {
+  
+  
+ 
+ border-radius: 6px;
+ padding: 15px;
+ cursor: pointer;
+ margin-bottom: 15px;
+ background:#3b3a3a28;
+ box-shadow: 0 2px 6px rgba(0 0 0 0.08);
+
+ overflow: hidden;
+ 
+  
+  
+}
+
+.faq-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 4.5rem;
+  padding: 0 15px;
+  cursor: pointer;
+  
+  
+  
+}
+
+.arrow {
+  transition: transform 0.3s ease;
+  font-size: 2rem;
+  color:rgba(38, 131, 252, 0.945) ;
+}
+
+.faq-content {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.4s ease, opacity 0.3s ease;
+  color: #fbfafa;
+  padding:  0 15px; /* no padding when hidden */
+  opacity: 0;
+  padding: 0 15px;
+  width: 70%;
+  font-size: 1.1rem;
+  
+  
+  
+  
+}
+
+.faq-content p {
+    margin: 10px 0;
+    color: #fbfafa;
+}
+
+.faq.active .faq-content {
+ opacity: 1;
+ max-height: 200px;
+}
+
+.faq.active .arrow {
+  transform: rotate(180deg); /* ▼ rotates to ▲ */
+}
+
+#pro{
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+#pro1{
+    font-size: 3rem;
+    width: 45%;
+}
+#pro2{
+    font-size: 1.1rem;
+    width: 47%;
+}
+
+#port{
+    margin: 5rem 0 0 0;
+}
+
+#port-pa{
+width: 100%;
+display: flex;
+justify-content: space-between;
+align-items: center;
+}
+
+#pa1, #pa2, #pa3{
+
+    width: 30.5%;
+    height: 12rem;
+    
+    border-radius: 0.5rem;
+}
+
+#pa1 img{
+    width: 100%;
+    height: 100%;
+    border-radius: 0.5rem;
+}
+
+#pa1 a{
+    color: white;
+    text-decoration: none;
+    font-size: 1.2rem;
+    margin: 2rem 0 0 0;
+}
+
+#pa1 a:active{
+    color: white ;
+    cursor: pointer;
+    text-decoration: underline;
+}
+
+#pa2 img{
+    width: 100%;
+    height: 100%;
+    border-radius: 0.5rem;
+}
+
+#pa2 a{
+    color: white;
+    text-decoration: none;
+    font-size: 1.2rem;
+    margin: 2rem 0 0 0;
+}
+
+#pa2 a:active{
+    color: white ;
+    cursor: pointer;
+    text-decoration: underline;
+}
+
+#teem{
+    margin: 5rem 0 0 0;
+    width: 100%;
+}
+
+#much{
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    margin: 0 auto;
+}
+
+#slap{
+    width: 40%;
+    font-size: 2.4rem;
+}
+
+#pay1{
+    width: 49%;
+    line-height: 1.5rem;
+    font-size: 1.1rem;
+
+}
+
+#crop{
+    color: #fbfafa;
+}
+
+
+.job{
+    margin: 0.4rem 0 0.4rem 0;
+    color: #646464;
+}
+
+    .scroll-container {
+      width: 100%;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      background: #00000000;
+      padding: 20px 0;
+      margin: 5rem  0 0 0;
+       height: 20rem;
+    }
+
+    .scroll-content {
+      display: flex;
+      animation: scroll-right 25s linear infinite;
+      color: #fbfafa;
+     
+      
+    }
+
+    #crop img{
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        border-radius: 12px;
+    }
+    
+
+    .scroll-content #crop{
+      width: 320px;
+      max-width: 30vw; /* responsive sizing */
+      height: 13rem;
+      margin-right: 30px;
+      border-radius: 12px;
+      object-fit: cover;
+    }
+
+    @keyframes scroll-right {
+      from {
+        transform: translateX(-65%);
+      }
+      to {
+        transform: translateX(2%);
+      }
+    }
+
+    /* Make it slower or faster depending on screen width */
+    @media (max-width: 768px) {
+      .scroll-content {
+        animation-duration: 35s;
+      }
+    }
+
+    @media (min-width: 1200px) {
+      .scroll-content {
+        animation-duration: 20s;
+      }
+    }
+
+
+    #logotxt{
+        width: 100%;
+        height: auto;
+        margin: 12rem 0 0 0;
+    }
+
+    #war{
+        width: 100%;
+        margin: 0 auto;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    #war h1 {
+      
+      font-size: 72px;
+      letter-spacing: 0.2rem;
+      text-transform: uppercase;
+      color: white; /* base gray color */
+      position: relative;
+      overflow: hidden;
+    }
+
+    #war h1::before {
+      content: attr(data-text);
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(
+        to right,
+        transparent 0%,
+        rgb(243, 233, 179) 40%,
+        
+        transparent 100%
+      );
+      background-size: 200% 100%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: shine 6s linear infinite alternate;
+    }
+
+    @keyframes shine {
+      0% { background-position: 200% 0; }
+     
+    }
+
+#foottop{
+    margin: 7rem 0 0 0;
+    width: 100%;
+    height: 22.5rem ;
+    border-bottom: 1px solid rgb(105, 104, 104);
+}
+
+#foottop1{
+    
+    width: 100%;
+    height: auto;
+    display: flex;
+    justify-content: space-between;
+}
+
+#foot{
+    width: 29%;
+    height: auto;
+    
+   
+}
+
+#foot:nth-child(1){
+    width: 19%;
+}
+.ril{
+    font-size: 1.1rem;
+    letter-spacing: 0.2rem;
+    color: #8b8a8a;
+    margin-bottom: 2rem;
+}
+.ril:hover{
+     color: #8b8a8a;
+}
+
+
+#foot p{
+    font-size: 1.1rem;
+    margin:0 0 0.9rem 0;
+}
+
+#secondfoot{
+    margin: 4rem 0 7rem 0;
+    
+}
+#chick{
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    margin: 0 0 1rem 0;
+    
+    
+}
+
+#chick a{
+    color: rgb(220, 220, 220);
+    font-size: 14px;
+}
+#chick2{
+    font-size: 14px;
+    margin: 0 0 0 2rem;
+    color: #d1d0d0;
+    
+}
+#chick a:hover{
+     color: rgb(107, 135, 240);
+}
+
+#bird{
+    margin: 0 0 0 33rem;
+    
+    width: 40%;
+
+    
+    
+}
+
+#foot p:hover{
+    cursor: pointer;
+    color: rgb(107, 135, 240);
+}
+
+#bish{
+    display: none;
+}
+}
+
+@media only screen and (min-width: 769px) and (max-width: 1024px){
+
+     
+#home{
+    width: 100%;
+    height: 15.3rem;
+    background-color: transparent;
+    color: white;
+}
+
+#fish{
+    height: var(--header-height);
+    width: 100%;
+    background-color:transparent;
+    font-family: "Inter",sans-serif;
+    align-items: center;
+    display: flex;
+    justify-content: center;
+        position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 1000;
+
+}
+
+#pas{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 95%;
+    margin: 0 auto;
+    font-size: 1.1rem;
+}
+
+#left-nav{
+    min-width: 25%;
+    height: auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    
+    
+
+}
+#topper a{
+    text-decoration: none;
+    color: white;
+    font-size: 2.2rem; /* smaller logo for tablet widths */
+}
+
+#logo{
+    font-size: 2.2rem;
+}
+
+#left-nav button{
+    min-height: 2.2rem;
+    border-radius: 1.6rem;
+    min-width: 50%;
+    font-size: 0.95rem;
+    background: transparent;
+    border: 0.1px solid white;
+    color: rgb(212, 211, 211);
+    transition: 0.2s ease-in;
+
+}
+
+
+#left-nav button:hover{
+    border-radius: 0.5rem;
+    background: rgb(250, 249, 249);
+    border: 0.1px solid white;
+    cursor: pointer;
+    color: rgb(10, 10, 10);
+    transform: translateY(-1px);
+    box-shadow: 0 2px 6px rgba(0,0,0,0.12);
+}
+
+.menu{
+    font-size: 28px;
+    width: auto;
+    margin-bottom: 0.3rem;
+    display: inline-block;
+    transform: none;
+    cursor: pointer;
+}   
+
+#content{
+    width: 90%;
+    margin: 0 auto;
+    font-family: "Inter",sans-serif;
+    color: white;
+}
+
+#tex{
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    align-items: center;
+    width: 100%;
+    gap: 0.5rem;
+}
+
+#tex a{
+    color: rgb(231, 231, 231);
+    text-decoration: none;
+}
+
+#tex a:hover{
+    color: rgba(38, 131, 252, 0.945) ;
+    cursor: pointer;
+}
+
+#tex span{
+    margin-left: 1rem;
+}
+#tex-s{
+    color: rgb(164, 164, 164);
+    letter-spacing: 3.2px;
+    margin: 2.4rem 0 0 0;
+}
+
+#tex-t{
+    width: 70%;
+    font-size: 3.6rem; /* reduced for 769-1024 to avoid overflowing/pressed look */
+    margin: 1.2rem 0 0 0;
+    line-height: 3.8rem;
+}
+#tex-t span{
+    color:rgba(38, 131, 252, 0.945) ;
+}
+
+#pic{
+    margin-top: 3.5rem ;
+    height: auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 1rem;
+}
+
+#pic1{
+    width: 47%;
+    max-height: 26rem;
+    height: auto; /* allow natural height to prevent compression */
+}
+
+#pic1 img{
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 0.5rem;
+}
+
+#pic2{
+    width: 23.6%;
+    max-height: 26rem;
+    height: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+}
+
+#pic2-ch1{
+    height: 11.9rem;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+#pic2-ch1 img{
+    width: 110%;
+    height: 100%;
+    border-radius: 0.5rem;
+    object-fit: cover;
+    transform: rotate(18deg) scale(1.2); /* reduce extreme zoom and rotate */
+}
+
+#pic2-ch2{
+    height: 11.9rem;
+    width: 100%;
+    margin-top: 0.8rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+#pic2-ch2 img{
+    width: 100%;
+    height: 100%;
+    border-radius: 0.5rem;
+    object-fit: cover;
+    transform: scale(1.05);
+}
+
+#pic3{
+    width: 23.6%;
+    max-height: 26rem;
+    height: auto;
+}
+#pic3 img{
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 0.5rem;
+}
+
+#rea{
+    width: 85%;
+    margin-top: 7rem;
+    font-size: 1.5rem;
+    line-height: 1.9rem;
+    
+}
+
+#mini{
+    width: 100%;
+    height: auto;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: stretch;
+    margin-top: 4.5rem;
+    gap: 1rem;
+}
+
+#para{
+    width: 85%;
+    margin: 0 auto;
+}
+.larg{
+    font-size: 1.9rem;
+    width: 85%;
+    line-height: 2.5rem;
+    margin: 0.5rem 0 0 0;
+}
+
+.larg-p{
+    margin: 1.3rem 0 0 0;
+    font-size: 1.1rem;
+    line-height:1.5rem ;
+}
+
+#mini1{
+    min-height: 18rem;
+    width: 31.4%;
+    border-radius: 0.5rem;
+    background: rgb(22, 22, 22);
+    padding: 1.2rem;
+}
+
+#mini1 span{
+    font-size: 5rem;
+    color:rgba(38, 131, 252, 0.945) ;
+}
+#mini1 button, #mini2 button, #mini3 button {
+    margin: 1.6rem 0 0 0;
+    height:2.4rem;
+    font-family: "Inter", sans-serif;
+    font-size: 1rem;
+    padding: 0 1rem; /* use padding so button content controls size */
+    border-radius: 1rem;
+    color: white;
+    background: black;
+    border: 1px solid white;
+    transition: 0.2s ease-in;
+    display: inline-block;
+}
+
+#mini1 button:hover, #mini2 button:hover, #mini3 button:hover{
+    cursor: pointer;
+    border-radius: 0.5rem;
+    background: rgba(255, 255, 255, 0.235);
+}
+#mini1 a, #mini2 a, #mini3 a{
+    text-decoration: none;
+    color: white;
+}
+
+/* make mini2 and mini3 consistent with mini1 */
+#mini2{
+    min-height: 18rem;
+    width: 31.4%;
+    border-radius: 0.5rem;
+    background: rgb(22, 22, 22);
+    padding: 1.2rem;
+}
+
+#mini2 span{
+    font-size: 5rem;
+    color:rgba(38, 131, 252, 0.945) ;
+}
+
+
+
+#mini3{
+    min-height: 18rem;
+    width: 31.4%;
+    border-radius: 0.5rem;
+    background: rgb(22, 22, 22);
+    padding: 1.2rem;
+}
+
+#mini3 span{
+    font-size: 5rem;
+    color:rgba(38, 131, 252, 0.945) ;
+}
+
+#prisca{
+    width: 100%;
+    margin-top: 8rem;
+}
+
+.read{
+    font-size: 2.1rem;
+    width: 100%;
+}
+.hood{
+    font-size: 1rem;
+    width: 100%;
+    margin: 1rem 0 0 0;
+    line-height: 1.6rem;
+}
+
+#tube{
+    width: 100%;
+    height: auto;
+    margin:3rem 0 0 0;
+}
+
+#tube1{
+    height: auto;
+    width: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    margin: 0 0 3rem  0;
+    gap: 1rem;
+}
+
+#tubech1, #tubech2{
+    height: auto;
+    width: 30.9%;
+    min-height: 10rem;
+}
+
+#tube2{
+    height: 20rem;
+    width: 100%;
+    margin: 6rem 0 0 0;
+    display: flex;
+    justify-content: space-between;
+    
+}
+
+#tubech1 span, #tubech2 span{
+    font-size: 3.2rem;
+    color:rgba(38, 131, 252, 0.945) ;
+}
+.grt, .gry{
+    font-size: 1.5rem;
+    width: 100%;
+    font-weight: 400;
+}
+
+.grt1, .grty2{
+    font-size: 1.1rem;
+    width: 101%;
+    margin: 1.3rem 0 0 0;
+    line-height: 1.7rem;
+}
+
+#blue{
+    height: 11.5rem;
+    border-radius: 0.5rem;
+    background-color: rgba(27, 124, 252, 0.945);
+    display: flex;
+    justify-content: space-between;
+    margin: 7rem 0 0  0;
+    
+    
+}
+
+#blue1{
+    height:auto ;
+    width: 100%;
+    margin:2rem 0 0 0;
+}
+
+.tit{
+    font-size: 2.4rem;
+    margin: 0 0 1rem 0;
+}
+.tit1{
+    font-size: 1.1rem;
+    color: whitesmoke;
+    font-weight: 200;
+}
+
+
+
+.bluebttn{
+    min-height: 2.2rem;
+    border-radius: 1.6rem;
+    min-width: auto;
+    font-size: 1rem;
+    padding: 0 1rem;
+    background: transparent;
+    border: 0.1px solid rgb(248, 248, 248);
+    color: white ;
+    transition: 0.4s ease-in;
+    margin: 2.5rem 0 0 0;
+}
+
+
+.bluebttn:hover{
+    min-height: 2.2rem;
+    border-radius: 0.5rem;
+    width: 45%;
+    font-size: 1.1rem;
+    background: rgba(250, 249, 249, 0.073);
+    border: 0.1px solid white;
+    cursor: pointer;
+    color: white;
+
+
+}
+
+#blue2{
+    height:11rem ;
+    width: 30%;
+}
+
+
+
+.larg{
+    font-size: 1.6rem;
+    width: 100%;
+    line-height: 2.2rem;
+    margin: 0.4rem 0 0 0;
+}
+
+
+.emma{
+    font-size: 5.3rem;
+}
+
+ .faq-section {
+  max-width: 100%;
+  margin: 5rem auto;
+  font-family: Arial, sans-serif;
+  
+}
+
+.faq {
+  
+  
+ 
+ border-radius: 6px;
+ padding: 15px;
+ cursor: pointer;
+ margin-bottom: 15px;
+ background:#3b3a3a28;
+ box-shadow: 0 2px 6px rgba(0 0 0 0.08);
+
+ overflow: hidden;
+ 
+  
+  
+}
+
+.faq-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 4.5rem;
+  padding: 0 15px;
+  cursor: pointer;
+  
+  
+  
+}
+
+.arrow {
+  transition: transform 0.3s ease;
+  font-size: 2rem;
+  color:rgba(38, 131, 252, 0.945) ;
+}
+
+.faq-content {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.4s ease, opacity 0.3s ease;
+  color: #fbfafa;
+  padding:  0 15px; /* no padding when hidden */
+  opacity: 0;
+  padding: 0 15px;
+  width: 93%;
+  font-size: 18px;
+  
+  
+  
+  
+}
+
+.faq-content p {
+    margin: 10px 0;
+    color: #fbfafa;
+}
+
+.faq.active .faq-content {
+ opacity: 1;
+ max-height: 200px;
+}
+
+.faq.active .arrow {
+  transform: rotate(180deg); /* ▼ rotates to ▲ */
+}
+
+#pro{
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+#pro1{
+    font-size: 2.9rem;
+    width: 45%;
+}
+#pro2{
+    font-size: 1.1rem;
+    width: 47%;
+    line-height: 2rem;
+}
+
+#port{
+    margin: 5rem 0 0 0;
+}
+
+#port-pa{
+width: 100%;
+display: flex;
+justify-content: space-between;
+align-items: center;
+}
+
+#pa1, #pa2, #pa3{
+
+    width: 30.7%;
+    height: 8rem;
+    
+    border-radius: 0.5rem;
+}
+
+
+#pa1 img{
+    width: 100%;
+    height: 100%;
+    border-radius: 0.5rem;
+}
+
+#pa1 a{
+    color: white;
+    text-decoration: none;
+    font-size: 1.2rem;
+    margin: 2rem 0 0 0;
+}
+
+#pa1 a:active{
+    color: white ;
+    cursor: pointer;
+    text-decoration: underline;
+}
+
+#pa2 img{
+    width: 100%;
+    height: 100%;
+    border-radius: 0.5rem;
+}
+
+#pa2 a{
+    color: white;
+    text-decoration: none;
+    font-size: 1.2rem;
+    margin: 2rem 0 0 0;
+}
+
+#pa2 a:active{
+    color: white ;
+    cursor: pointer;
+    text-decoration: underline;
+}
+
+#teem{
+    margin: 3rem 0 0 0;
+    width: 100%;
+}
+
+#much{
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    margin: 0 auto;
+}
+
+#slap{
+    width: 40%;
+    font-size: 2.4rem;
+}
+
+#pay1{
+    width: 43%;
+    line-height: 1.5rem;
+    font-size: 1rem;
+
+}
+
+#crop{
+    color: #fbfafa;
+}
+.job{
+    margin: 0.4rem 0 0.4rem 0;
+    color: #8b8a8a;
+}
+
+ .scroll-container {
+      width: 100%;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      background: #00000000;
+      padding: 20px 0;
+      margin: 9rem  0 0 0;
+      height: 17rem;
+      
+    }
+
+    .scroll-content {
+      display: flex;
+      animation: scroll-right 25s linear infinite;
+      color: #fbfafa
+    }
+
+        #crop img{
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        border-radius: 12px;
+    }
+
+    
+
+    .scroll-content #crop {
+      width: 360px;
+      max-width: 30vw; /* responsive sizing */
+      height: 9rem;
+      margin-right: 30px;
+      border-radius: 12px;
+      
+      object-fit: cover;
+    }
+
+    @keyframes scroll-right {
+      from {
+        transform: translateX(-71%);
+      }
+      to {
+        transform: translateX(2%);
+      }
+    }
+
+    /* Make it slower or faster depending on screen width */
+    @media (max-width: 768px) {
+      .scroll-content {
+        animation-duration: 35s;
+      }
+    }
+
+    @media (min-width: 1200px) {
+      .scroll-content {
+        animation-duration: 20s;
+      }
+    }
+
+
+     #logotxt{
+        width: 100%;
+        height: auto;
+        margin: 12rem 0 0 0;
+    }
+
+    #war{
+        width: 100%;
+        margin: 0 auto;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    #war h1 {
+      
+      font-size: 72px;
+      letter-spacing: 0.2rem;
+      text-transform: uppercase;
+      color: white; /* base gray color */
+      position: relative;
+      overflow: hidden;
+    }
+
+    #war h1::before {
+      content: attr(data-text);
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(
+        to right,
+        transparent 0%,
+        rgb(246, 238, 192) 40%,
+        
+        transparent 100%
+      );
+      background-size: 200% 100%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: shine 6s linear infinite alternate;
+    }
+
+    @keyframes shine {
+      0% { background-position: 200% 0; }
+     
+    }
+
+#foottop{
+    margin: 7rem 0 0 0;
+    width: 100%;
+    height: 22.5rem ;
+    border-bottom: 1px solid rgb(105, 104, 104);
+}
+
+#foottop1{
+    
+    width: 100%;
+    height: auto;
+    display: flex;
+    justify-content: space-between;
+}
+
+#foot{
+    width: 23%;
+    height: auto;
+   
+}
+.ril{
+    font-size: 1.1rem;
+    letter-spacing: 0.2rem;
+    color: #8b8a8a;
+    margin-bottom: 2rem;
+}
+.ril:hover{
+     color: #8b8a8a;
+}
+
+
+#foot p{
+    font-size: 1.1rem;
+    margin:0 0 0.9rem 0;
+}
+
+#secondfoot{
+    margin: 4rem 0 7rem 0;
+}
+#chick{
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    margin: 0 0 1rem 0;
+    
+}
+
+#chick a{
+    color: rgb(220, 220, 220);
+    font-size: 14px;
+}
+#chick2{
+    font-size: 14px;
+    margin: 0 0 0 2.6rem;
+    color: #d1d0d0;
+}
+#chick a:hover{
+     color: rgb(107, 135, 240);
+}
+
+#bird{
+    margin: 0 0 0 33rem;
+    
+}
+
+#foot p:hover{
+    cursor: pointer;
+    color: rgb(107, 135, 240);
+}
+
+#bish{
+    display: none;
+}
+
+
+
+
+}
+
+
+
+
+
+
+@media only screen and (min-width: 599px) and (max-width: 768px){
+#home{
+    width: 100%;
+    height: 11.9rem;
+    background-color: transparent;
+    color: white;
+}
+
+#fish{
+    height: var(--header-height);
+    width: 100%;
+    background-color: transparent;
+    font-family: "Inter",sans-serif;
+    align-items: center;
+    display: flex;
+    justify-content: center;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 1000;
+
+}
+
+#pas{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 90%;
+    margin: 0 auto;
+    font-size: 1.1rem;
+}
+
+#left-nav{
+    min-width: 43%;
+    height: auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    
+    
+
+}
+#topper a{
+    text-decoration: none;
+    color: white;
+    font-size: 2.2rem;
+}
+#logo{
+    font-size: 2.2rem;
+}
+#left-nav button{
+    min-height: 2.1rem;
+    border-radius: 1.6rem;
+    width: 60%;
+    font-size: 1rem;
+    background: transparent;
+    border: 0.1px solid white;
+    color: rgb(212, 211, 211);
+    transition: 0.2s ease-in;
+
+}
+
+
+#left-nav button:hover{
+    border-radius: 0.5rem;
+    background: rgb(250, 249, 249);
+    border: 0.1px solid white;
+    cursor: pointer;
+    color: rgb(10, 10, 10);
+    transform: translateY(-1px);
+    box-shadow: 0 2px 6px rgba(0,0,0,0.12);
+}
+
+.menu{
+    font-size: 34px;
+    width: 23%;
+    margin-bottom: 0.5rem;
+    display: inline-block;
+    transform: scale(1.2, 1);
+    cursor: pointer;
+}   
+
+#content{
+    width: 90%;
+    margin: 0 auto;
+    font-family: "Inter",sans-serif;
+    color: white;
+}
+
+#tex{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 63%;
+    height: 1rem;
+    
+    
+}
+.fir{
+    display: none;
+}
+
+#tex a{
+    color: rgb(231, 231, 231);
+    text-decoration: none;
+}
+
+#tex a:hover{
+    color: rgba(38, 131, 252, 0.945) ;
+    cursor: pointer;
+}
+
+#tex span{
+    margin-left: 1rem;
+    margin-right: 1rem;
+}
+#tex-s{
+    color: rgb(164, 164, 164);
+    letter-spacing: 4.3px;
+    margin: 2.6rem 0 0 0;
+}
+
+#tex-t{
+    width: 100%;
+    font-size: 2.5rem;
+    margin: 1.5rem 0 0 0;
+    line-height: 2.5rem;
+    
+}
+#tex-t span{
+    color:rgba(49, 138, 254, 0.945) ;
+}
+
+#pic{
+    
+    margin-top: 4.9rem ;
+    height: auto;
+    align-items: center;
+}
+
+#pic1{
+    width: 100%;
+    height: 33.5rem;
+    margin-bottom: 1.5rem;
+}
+
+#pic1 img{
+    width: 100%;
+    height: 100%;
+    border-radius: 0.5rem;
+}
+
+#pic2{
+    
+    height: 18rem;
+    margin: 0 auto;
+    width: 100%;
+    
+    
+}
+
+#pic2-ch1{
+    height: 18rem;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+     
+}
+
+#pic2-ch1 img{
+    width: 100%;
+    height: 100%;
+    transform: rotate(25deg) scale(1.5, 1.5);
+    
+    
+}
+
+#pic2-ch2{
+    height: 8.5rem;
+    width: 100%;
+     margin-top: 2.2rem;
+     display: none;
+     
+}
+
+#pic2-ch2 img{
+    width: 100%;
+    height: 100%;
+    border-radius: 0.5rem;
+}
+
+#pic3{
+    width: 23.6%;
+    height: 19rem;
+    display: none;
+    
+}
+#pic3 img{
+    width: 100%;
+    height: 100%;
+    border-radius: 0.5rem;
+}
+
+#rea{
+    width: 98%;
+    margin-top: 6rem;
+    font-size: 1.2rem;
+    line-height: 1.6rem;
+    
+}
+
+#mini{
+    width: 100%;
+    height: auto;
+    align-items: center;
+    margin-top: 8rem;
+}
+
+#para{
+    width: 85%;
+    margin: 0 auto;
+}
+.larg{
+    font-size: 1.6rem;
+    width: 100%;
+    line-height: 2.5rem;
+    margin: 0.2rem 0 0 0;
+}
+
+
+
+.larg-p{
+    margin: 1.2rem 0 0 0;
+    font-size: 1.1rem;
+    line-height:1.5rem ;
+}
+
+#mini1{
+    height: 20rem;
+    width: 100%;
+    border-radius: 0.5rem;
+    background: rgb(22, 22, 22);
+    
+   
+}
+
+#mini1 span{
+    font-size: 5rem;
+    color:rgba(38, 131, 252, 0.945) ;
+}
+#mini1 button, #mini2 button, #mini3 button {
+    margin: 2rem 0 0 0;
+    height:2.1rem;
+    font-family: "Inter", sans-serif;
+    font-size: 1.1rem;
+    width:28% ;
+    border-radius: 1rem;
+    color: white;
+    background: black;
+    border: 1px solid white;
+    transition: 0.2s ease-in;
+}
+
+#mini1 button:hover, #mini2 button:hover, #mini3 button:hover{
+    cursor: pointer;
+    border-radius: 0.5rem;
+    background: rgba(255, 255, 255, 0.235);
+}
+#mini1 a, #mini2 a, #mini3 a{
+    text-decoration: none;
+    color: white;
+}
+
+#mini2{
+    height: 22rem;
+    width: 100%;
+    border-radius: 0.5rem;
+    background: rgb(22, 22, 22);
+    margin: 1rem 0 0 0;
+}
+
+#mini2 span{
+    font-size: 5rem;
+    color:rgba(38, 131, 252, 0.945) ;
+}
+
+
+
+#mini3{
+    height: 22rem;
+    width: 100%;
+    border-radius: 0.5rem;
+    background: rgb(22, 22, 22);
+    margin: 1rem 0 0 0;
+}
+
+#mini3 span{
+    font-size: 5rem;
+    color:rgba(38, 131, 252, 0.945) ;
+}
+
+#prisca{
+    width: 100%;
+    margin-top: 12rem;
+}
+
+.read{
+    font-size: 2.3rem;
+    width: 90%;
+}
+.hood{
+    font-size: 1rem;
+    width: 102%;
+    margin: 1.3rem 0 0 0;
+    line-height: 1.4rem;
+
+}
+
+
+#tube{
+    width: 100%;
+    height: auto;
+    margin:3rem 0 0 0;
+    
+}
+
+#tubech1{
+    
+    margin: 0 0 1.4rem 0;
+
+}
+
+#tubech2{
+    
+     margin: 0 0 1.4rem 0;
+}
+
+#tubech1 span, #tubech2 span{
+    font-size: 5rem;
+    color:rgba(38, 131, 252, 0.945) ;
+}
+
+.grt, .gry{
+    font-size: 1.3rem;
+    width: 101%;
+    font-weight: 400;
+    line-height: 2rem;
+
+}
+
+.grt1, .grty2{
+    font-size: 1rem;
+    width: 102%;
+    margin: 1.3rem 0 0 0;
+    line-height: 1.5rem;
+}
+
+
+
+#blue{
+    height: 13rem;
+    border-radius: 0.5rem;
+    background-color: rgba(27, 124, 252, 0.945);
+    margin: 6rem 0 0 0;
+    border: 0.1rem solid transparent;
+   
+    
+    
+}
+
+#blue1{
+    height:auto;
+    width: 100%;
+    margin: 0 auto;
+    
+    
+}
+
+.tit{
+    font-size: 2.1rem;
+    margin: 2rem 0 -1rem 2rem;
+}
+.tit1{
+    font-size: 0.9rem;
+    color: whitesmoke;
+    font-weight: 200;
+    margin:1.9rem;
+}
+
+
+
+.bluebttn{
+    min-height: 2rem;
+    border-radius: 1.6rem;
+    min-width: 25%;
+    font-size: 1rem;
+    background: transparent;
+    border: 0.1px solid rgb(248, 248, 248);
+    color: white ;
+    transition: 0.4s ease-in;
+    margin: 0 0 0 23rem;
+    
+
+}
+
+
+.bluebttn:hover{
+    min-height: 2.2rem;
+    border-radius: 0.5rem;
+    width: 25%;
+    font-size: 1.1rem;
+    background: rgba(250, 249, 249, 0.073);
+    border: 0.1px solid white;
+    cursor: pointer;
+    color: white;
+
+
+}
+
+#blue2{
+    height:auto ;
+    width: 100%;
+    margin: 2rem auto;
+    
+}
+
+
+#larf{
+    width:100%;
+    margin: 3rem  0 1rem 0;
+}
+
+#frog{
+    margin: 0 auto;
+}
+.emma{
+    font-size: 2.5rem;
+}
+
+.faq-section {
+  max-width: 100%;
+  margin: 5rem auto;
+  font-family: Arial, sans-serif;
+  
+}
+
+.faq {
+  
+  
+ 
+ border-radius: 6px;
+ padding: 15px;
+ cursor: pointer;
+ margin-bottom: 15px;
+ background:#3b3a3a28;
+ box-shadow: 0 2px 6px rgba(0 0 0 0.08);
+
+ overflow: hidden;
+ 
+  
+  
+}
+
+.faq-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 3.6rem;
+  padding: 0 15px;
+  cursor: pointer;
+  
+  
+  
+}
+
+.arrow {
+  transition: transform 0.3s ease;
+  font-size: 1rem;
+  color:rgba(38, 131, 252, 0.945) ;
+  margin: 0 0 0 1rem;
+}
+
+.faq-content {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.4s ease, opacity 0.3s ease;
+  color: #fbfafa;
+  padding:  0 15px; /* no padding when hidden */
+  opacity: 0;
+  padding: 0 15px;
+  width: 93%;
+  font-size: 16px;
+  line-height: 1.5rem;
+  
+  
+  
+  
+}
+
+.faq-content p {
+    margin: 10px 0;
+    color: #fbfafa;
+}
+
+.faq.active .faq-content {
+ opacity: 1;
+ max-height: 200px;
+}
+
+.faq.active .arrow {
+  transform: rotate(180deg); /* ▼ rotates to ▲ */
+}
+
+
+#pro{
+    width: 100%;
+    align-items: center;
+}
+
+#pro1{
+    font-size: 2.3rem;
+    width: 100%;
+}
+#pro2{
+    font-size: 1.1rem;
+    width: 100%;
+    line-height: 1.4rem;
+    margin-top: 1rem;
+}
+
+
+#port{
+    margin: 3rem 0 0 0;
+}
+
+#port-pa{
+width: 100%;
+display: flex;
+justify-content: space-between;
+align-items: center;
+}
+
+#pa1, #pa2, #pa3{
+
+    width: 30.7%;
+    height: 6rem;
+    
+    border-radius: 0.5rem;
+}
+
+#pa1 img{
+    width: 100%;
+    height: 100%;
+    border-radius: 0.5rem;
+}
+
+#pa1 a{
+    color: white;
+    text-decoration: none;
+    font-size: 1.1rem;
+    margin: 2rem 0 0 0;
+}
+
+#pa1 a:active{
+    color: white ;
+    cursor: pointer;
+    text-decoration: underline;
+}
+
+#pa2 img{
+    width: 100%;
+    height: 100%;
+    border-radius: 0.5rem;
+}
+
+#pa2 a{
+    color: white;
+    text-decoration: none;
+    font-size: 1.1rem;
+    margin: 2rem 0 0 0;
+}
+
+#pa2 a:active{
+    color: white ;
+    cursor: pointer;
+    text-decoration: underline;
+}
+
+#pa3 img{
+    width: 100%;
+    height: 100%;
+    border-radius: 0.5rem;
+}
+
+#pa3 a{
+    color: white;
+    text-decoration: none;
+    font-size: 1.1rem;
+    margin: 2rem 0 0 0;
+}
+
+#pa3 a:active{
+    color: white ;
+    cursor: pointer;
+    text-decoration: underline;
+}
+
+#teem{
+    margin: 7rem 0 0 0;
+    width: 100%;
+}
+
+#much{
+    width: 100%;
+    margin: 0 auto;
+}
+
+#slap{
+    width:70%;
+    font-size: 2.2rem;
+    margin: 0 0 1.2rem 0;
+}
+
+#pay1{
+    width: 100%;
+    line-height: 1.5rem;
+    font-size: 1rem;
+
+}
+
+
+#crop{
+    color: #fbfafa;
+
+}
+.job{
+    margin: 0.4rem 0 0.4rem 0;
+    color: #8b8a8a;
+}
+
+       #crop img{
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        border-radius: 12px;
+    } 
+
+
+ .scroll-container {
+      width: 100%;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      background: #00000000;
+      padding: 20px 0;
+      margin: 9rem  0 0 0;
+      height: 20rem;
+    }
+
+    .scroll-content {
+      display: flex;
+      animation: scroll-right 10s linear infinite;
+      color: #fbfafa
+    }
+
+    
+
+    .scroll-content #crop {
+      width: 320px;
+     /* responsive sizing */
+      height: 12.2rem;
+      margin-right: 30px;
+      border-radius: 12px;
+      
+    }
+
+    @keyframes scroll-right {
+      from {
+        transform: translateX(-85%);
+      }
+      to {
+        transform: translateX(5);
+      }
+    }
+
+    /* Make it slower or faster depending on screen width */
+    @media (max-width: 768px) {
+      .scroll-content {
+        animation-duration: 25s;
+      }
+    }
+
+    @media (min-width: 1200px) {
+      .scroll-content {
+        animation-duration: 20s;
+      }
+    }
+
+
+     #logotxt{
+        width: 100%;
+        height: auto;
+        margin: 12rem 0 0 0;
+    }
+
+    #war{
+        width: 100%;
+        margin: 0 auto;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    #war h1 {
+      
+      font-size: 72px;
+      letter-spacing: 0.2rem;
+      text-transform: uppercase;
+      color: white; /* base gray color */
+      position: relative;
+      overflow: hidden;
+    }
+
+    #war h1::before {
+      content: attr(data-text);
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(
+        to right,
+        transparent 0%,
+        rgb(246, 238, 192) 40%,
+        
+        transparent 100%
+      );
+      background-size: 200% 100%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: shine 6s linear infinite alternate;
+    }
+
+    @keyframes shine {
+      0% { background-position: 200% 0; }
+     
+    }
+ #foottop{
+        
+    display: none;
+
+}
+#bish{
+    margin: 7rem 0 0 0;
+    width: 100%;
+    height: 31rem;
+    border-bottom: 1px solid rgb(125, 124, 124);
+    
+}
+
+#bishtop1{
+    
+    width: 90%;
+    height: auto;
+    display: flex;
+    justify-content: space-between;
+    
+}
+.sure{
+    margin: 10.5rem 0 0 0;
+}
+
+.bread{
+    margin: 4rem 0 0 0;
+}
+#bishop{
+    width: 100%;
+    height: auto;
+   
+}
+.rail{
+    font-size: 1.1rem;
+    letter-spacing: 0.2rem;
+    color: #8b8a8a;
+    margin-bottom: 2.5rem;
+}
+.rail:hover{
+     color: #8b8a8a;
+}
+
+
+#bishop p{
+    font-size: 1.1rem;
+    margin:0 0 0.5rem 0;
+    line-height: 1.7rem;
+}
+
+#secondfoot{
+    margin: 4rem 0 7rem 0;
+    
+}
+#chick{
+    width: 50%;
+    margin: 0 0 1rem 10rem;
+    
+    
+}
+
+#chick p{
+    margin: 1rem 0 0 1.1rem;
+}
+
+#chick a{
+    color: rgb(220, 220, 220);
+    font-size: 14px;
+    margin: 1rem 0 0 0;
+}
+#chick2{
+    font-size: 14px;
+    margin: 0 0 0 -1rem;
+    color: #d1d0d0;
+}
+#chick a:hover{
+     color: rgb(107, 135, 240);
+}
+
+#bird{
+    margin: 0 0 0 13rem;
+    
+}
+
+#foot p:hover{
+    cursor: pointer;
+    color: rgb(107, 135, 240);
+}
+
+
+
+
+
+
+}
+
+@media only screen and (min-width:481px)and (max-width:599px){
+    #home{
+    width: 100%;
+    height: 12.5rem;
+    background-color: transparent;
+    color: white;
+}
+
+#fish{
+    height: var(--header-height);
+    width: 100%;
+    background-color: transparent;
+    font-family: "Inter",sans-serif;
+    align-items: center;
+    display: flex;
+    justify-content: center;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 1000;
+
+}
+
+#pas{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 90%;
+    margin: 0 auto;
+    font-size: 1.1rem;
+}
+
+#left-nav{
+    min-width: 53%;
+    height: auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    
+    
+    
+
+}
+#topper a{
+    text-decoration: none;
+    color: white;
+    font-size: 2.4rem;
+}
+
+#logo{
+    font-size: 2.4rem;
+}
+
+#left-nav button{
+    min-height: 2.1rem;
+    border-radius: 1.6rem;
+    min-width: auto;
+    padding: 0.4rem 0.9rem;
+    font-size: 1rem;
+    background: transparent;
+    border: 0.1px solid white;
+    color: rgb(212, 211, 211);
+    transition: 0.4s ease-in;
+
+}
+
+
+#left-nav button:hover{
+    border-radius: 0.5rem;
+    background: rgb(250, 249, 249);
+    border: 0.1px solid white;
+    cursor: pointer;
+    color: rgb(10, 10, 10);
+    transform: translateY(-1px);
+    box-shadow: 0 2px 6px rgba(0,0,0,0.12);
+}
+
+.menu{
+    font-size: 34px;
+    width: 23%;
+    margin-bottom: 0.5rem;
+    display: inline-block;
+    transform: scale(1.2, 1);
+    cursor: pointer;
+}   
+
+
+#content{
+    width: 90%;
+    margin: 0 auto;
+    font-family: "Inter",sans-serif;
+    color: white;
+}
+
+#tex{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 74%;
+    height: 1rem;
+    
+}
+.fir{
+    display: none;
+}
+
+#tex a{
+    color: rgb(231, 231, 231);
+    text-decoration: none;
+}
+
+#tex a:hover{
+    color: rgba(38, 131, 252, 0.945) ;
+    cursor: pointer;
+}
+
+#tex span{
+    margin-left: 0.8rem;
+    margin-right: 0.8rem;
+}
+#tex-s{
+    color: rgb(164, 164, 164);
+    letter-spacing: 4.3px;
+    margin: 2.6rem 0 0 0;
+}
+
+#tex-t{
+    width: 100%;
+    font-size: 2.5rem;
+    margin: 1.3rem 0 0 0;
+    line-height: 2.3rem;
+    
+}
+#tex-t span{
+    color:rgba(49, 138, 254, 0.945) ;
+}
+
+#pic{
+    
+    margin-top: 4.9rem ;
+    height: auto;
+    align-items: center;
+}
+
+#pic1{
+    width: 100%;
+    height: 27rem;
+    margin-bottom: 1.5rem;
+}
+
+#pic1 img{
+    width: 100%;
+    height: 100%;
+    border-radius: 0.5rem;
+}
+
+#pic2{
+    
+    height: 15rem;
+    margin: 0 auto;
+    width: 100%;
+    
+    
+}
+
+#pic2-ch1{
+    height: 15rem;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+     
+}
+
+#pic2-ch1 img{
+    width: 100%;
+    height: 100%;
+    transform: rotate(25deg) scale(1.5, 1.5);
+    
+    
+}
+
+#pic2-ch2{
+    height: 8.5rem;
+    width: 100%;
+     margin-top: 2.2rem;
+     display: none;
+     
+}
+
+#pic2-ch2 img{
+    width: 100%;
+    height: 100%;
+    border-radius: 0.5rem;
+}
+
+#pic3{
+    width: 23.6%;
+    height: 19rem;
+    display: none;
+    
+}
+#pic3 img{
+    width: 100%;
+    height: 100%;
+    border-radius: 0.5rem;
+}
+
+#rea{
+    width: 96%;
+    margin-top: 6rem;
+    font-size: 1.2rem;
+    line-height: 1.6rem;
+    
+}
+
+#mini{
+    width: 100%;
+    height: auto;
+    align-items: center;
+    margin-top: 8rem;
+}
+
+#para{
+    width: 85%;
+    margin: 0 auto;
+}
+.larg{
+    font-size: 1.6rem;
+    width: 100%;
+    line-height: 2.5rem;
+    margin: 0.2rem 0 0 0;
+}
+
+
+
+.larg-p{
+    margin: 1.2rem 0 0 0;
+    font-size: 1.1rem;
+    line-height:1.5rem ;
+}
+
+#mini1{
+    height: 20rem;
+    width: 100%;
+    border-radius: 0.5rem;
+    background: rgb(22, 22, 22);
+    
+   
+}
+
+#mini1 span{
+    font-size: 5rem;
+    color:rgba(38, 131, 252, 0.945) ;
+}
+#mini1 button, #mini2 button, #mini3 button {
+    margin: 1.8rem 0 0 0;
+    height:2.1rem;
+    font-family: "Inter", sans-serif;
+    font-size: 1.1rem;
+    width:33% ;
+    border-radius: 1rem;
+    color: white;
+    background: black;
+    border: 1px solid white;
+    transition: 0.2s ease-in;
+}
+
+#mini1 button:hover, #mini2 button:hover, #mini3 button:hover{
+    cursor: pointer;
+    border-radius: 0.5rem;
+    background: rgba(255, 255, 255, 0.235);
+}
+#mini1 a, #mini2 a, #mini3 a{
+    text-decoration: none;
+    color: white;
+}
+
+#mini2{
+    height: 22rem;
+    width: 100%;
+    border-radius: 0.5rem;
+    background: rgb(22, 22, 22);
+    margin: 1rem 0 0 0;
+}
+
+#mini2 span{
+    font-size: 5rem;
+    color:rgba(38, 131, 252, 0.945) ;
+}
+
+
+
+#mini3{
+    height: 22rem;
+    width: 100%;
+    border-radius: 0.5rem;
+    background: rgb(22, 22, 22);
+    margin: 1rem 0 0 0;
+}
+
+#mini3 span{
+    font-size: 5rem;
+    color:rgba(38, 131, 252, 0.945) ;
+}
+
+#prisca{
+    width: 100%;
+    margin-top: 12rem;
+}
+
+.read{
+    font-size: 2.3rem;
+    width: 90%;
+}
+.hood{
+    font-size: 1rem;
+    width: 102%;
+    margin: 1.3rem 0 0 0;
+    line-height: 1.4rem;
+
+}
+
+
+#tube{
+    width: 100%;
+    height: auto;
+    margin:3rem 0 0 0;
+    
+}
+
+#tubech1{
+    
+    margin: 0 0 1.4rem 0;
+
+}
+
+#tubech2{
+    
+     margin: 0 0 1.3rem 0;
+}
+
+#tubech1 span, #tubech2 span{
+    font-size: 5rem;
+    color:rgba(38, 131, 252, 0.945) ;
+}
+
+.grt, .gry{
+    font-size: 1.3rem;
+    width: 101%;
+    font-weight: 400;
+    line-height: 2rem;
+
+}
+
+.grt1, .grty2{
+    font-size: 1rem;
+    width: 100%;
+    margin: 1.1rem 0 0 0;
+    line-height: 1.5rem;
+}
+
+
+#blue{
+    height: 16rem;
+    border-radius: 0.5rem;
+    background-color: rgba(27, 124, 252, 0.945);
+    margin: 6rem 0 0 0;
+    border: 0.1rem solid transparent;
+   
+    
+    
+}
+
+#blue1{
+    height:auto;
+    width: 82%;
+    margin: 0 auto;
+    
+    
+}
+
+.tit{
+    font-size: 2.1rem;
+    margin: 2rem 0 1rem 0;
+}
+.tit1{
+    font-size: 0.9rem;
+    color: whitesmoke;
+    font-weight: 200;
+}
+
+
+
+.bluebttn{
+    min-height: 2rem;
+    border-radius: 1.6rem;
+    min-width: 35%;
+    font-size: 1rem;
+    background: transparent;
+    border: 0.1px solid rgb(248, 248, 248);
+    color: white ;
+    transition: 0.4s ease-in;
+    margin: 0 0 0 15rem;
+    
+
+}
+
+
+.bluebttn:hover{
+    min-height: 2.2rem;
+    border-radius: 0.5rem;
+    width: 35%;
+    font-size: 1.1rem;
+    background: rgba(250, 249, 249, 0.073);
+    border: 0.1px solid white;
+    cursor: pointer;
+    color: white;
+
+
+}
+
+#blue2{
+    height:auto ;
+    width: 100%;
+    margin: 2rem auto;
+    
+}
+
+
+#larf{
+    width:100%;
+    margin: 3rem  0 1rem 0;
+}
+
+#frog{
+    margin: 0 auto;
+}
+.emma{
+    font-size: 2.4rem;
+}
+
+.faq-section {
+  max-width: 100%;
+  margin: 5rem auto;
+  font-family: Arial, sans-serif;
+  
+}
+
+.faq {
+  
+  
+ 
+ border-radius: 6px;
+ padding: 15px;
+ cursor: pointer;
+ margin-bottom: 15px;
+ background:#3b3a3a28;
+ box-shadow: 0 2px 6px rgba(0 0 0 0.08);
+
+ overflow: hidden;
+ 
+  
+  
+}
+
+.faq-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 3.2rem;
+  padding: 0 15px;
+  cursor: pointer;
+  
+  
+  
+}
+
+.arrow {
+  transition: transform 0.3s ease;
+  font-size: 1rem;
+  color:rgba(38, 131, 252, 0.945) ;
+  margin: 0 0 0 1rem;
+}
+
+.faq-content {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.4s ease, opacity 0.3s ease;
+  color: #fbfafa;
+  padding:  0 15px; /* no padding when hidden */
+  opacity: 0;
+  padding: 0 15px;
+  width: 93%;
+  font-size: 16px;
+  line-height: 1.5rem;
+  
+  
+  
+  
+}
+
+.faq-content p {
+    margin: 10px 0;
+    color: #fbfafa;
+}
+
+.faq.active .faq-content {
+ opacity: 1;
+ max-height: 200px;
+}
+
+.faq.active .arrow {
+  transform: rotate(180deg); /* ▼ rotates to ▲ */
+}
+
+
+#pro{
+    width: 100%;
+    align-items: center;
+}
+
+#pro1{
+    font-size: 2.2rem;
+    width: 100%;
+}
+#pro2{
+    font-size: 1rem;
+    width: 100%;
+    line-height: 1.4rem;
+    margin-top: 1rem;
+}
+
+#port{
+    margin: 3rem 0 0 0;
+}
+
+#port-pa{
+width: 100%;
+display: flex;
+justify-content: space-between;
+align-items: center;
+}
+
+#pa1, #pa2, #pa3{
+
+    width: 30.7%;
+    height: 6rem;
+    
+    border-radius: 0.5rem;
+}
+
+
+#pa1 img{
+    width: 100%;
+    height: 100%;
+    border-radius: 0.5rem;
+}
+
+#pa1 a{
+    color: white;
+    text-decoration: none;
+    font-size: 1rem;
+    margin: 2rem 0 0 0;
+}
+
+#pa1 a:active{
+    color: white ;
+    cursor: pointer;
+    text-decoration: underline;
+}
+
+#pa2 img{
+    width: 100%;
+    height: 100%;
+    border-radius: 0.5rem;
+}
+
+#pa2 a{
+    color: white;
+    text-decoration: none;
+    font-size: 1.1rem;
+    margin: 2rem 0 0 0;
+}
+
+#pa2 a:active{
+    color: white ;
+    cursor: pointer;
+    text-decoration: underline;
+}
+
+#pa3 img{
+    width: 100%;
+    height: 100%;
+    border-radius: 0.5rem;
+}
+
+#pa3 a{
+    color: white;
+    text-decoration: none;
+    font-size: 1.1rem;
+    margin: 2rem 0 0 0;
+}
+
+#pa3 a:active{
+    color: white ;
+    cursor: pointer;
+    text-decoration: underline;
+}
+
+#teem{
+    margin: 7rem 0 0 0;
+    width: 100%;
+}
+
+#much{
+    width: 100%;
+    margin: 0 auto;
+}
+
+#slap{
+    width:70%;
+    font-size: 2.2rem;
+    margin: 0 0 1.2rem 0;
+}
+
+#pay1{
+    width: 100%;
+    line-height: 1.4rem;
+    font-size: 1rem;
+
+}
+
+#crop{
+    color: #fbfafa;
+
+}
+.job{
+    margin: 0.4rem 0 0.4rem 0;
+    color: #8b8a8a;
+}
+
+ .scroll-container {
+      width: 100%;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      background: #00000000;
+      padding: 20px 0;
+      margin: 9rem  0 0 0;
+      height: 20rem;
+    }
+
+    .scroll-content {
+      display: flex;
+      animation: scroll-right 10s linear infinite;
+      color: #fbfafa
+    }
+
+           #crop img{
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        border-radius: 12px;
+    } 
+    
+
+    .scroll-content #crop {
+      width: 320px;
+     /* responsive sizing */
+      height: 12.2rem;
+      margin-right: 30px;
+      border-radius: 12px;
+      
+    }
+
+    @keyframes scroll-right {
+      from {
+        transform: translateX(-89%);
+      }
+      to {
+        transform: translateX(2%);
+      }
+    }
+
+    /* Make it slower or faster depending on screen width */
+    @media (max-width: 768px) {
+      .scroll-content {
+        animation-duration: 20s;
+      }
+    }
+
+    @media (min-width: 1200px) {
+      .scroll-content {
+        animation-duration: 20s;
+      }
+    }
+
+
+        #logotxt{
+        width: 100%;
+        height: auto;
+        margin: 12rem 0 0 0;
+    }
+
+    #war{
+        width: 100%;
+        margin: 0 auto;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    #war h1 {
+      
+      font-size: 72px;
+      letter-spacing: 0.2rem;
+      text-transform: uppercase;
+      color: white; /* base gray color */
+      position: relative;
+      overflow: hidden;
+    }
+
+    #war h1::before {
+      content: attr(data-text);
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(
+        to right,
+        transparent 0%,
+        rgb(246, 238, 192) 40%,
+        
+        transparent 100%
+      );
+      background-size: 200% 100%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: shine 6s linear infinite alternate;
+    }
+
+    @keyframes shine {
+      0% { background-position: 200% 0; }
+     
+    }
+ #foottop{
+        
+    display: none;
+
+}
+#bish{
+    margin: 7rem 0 0 0;
+    width: 100%;
+    height: 31rem;
+    border-bottom: 1px solid rgb(125, 124, 124);
+    
+}
+
+#bishtop1{
+    
+    width: 100%;
+    height: auto;
+    display: flex;
+    justify-content: space-between;
+    
+}
+.sure{
+    margin: 10.5rem 0 0 0;
+}
+
+.bread{
+    margin: 4rem 0 0 0;
+}
+#bishop{
+    width: 100%;
+    height: auto;
+   
+}
+.rail{
+    font-size: 1.1rem;
+    letter-spacing: 0.2rem;
+    color: #8b8a8a;
+    margin-bottom: 2.5rem;
+}
+.rail:hover{
+     color: #8b8a8a;
+}
+
+
+#bishop p{
+    font-size: 1.1rem;
+    margin:0 0 0.5rem 0;
+    line-height: 1.7rem;
+}
+
+#secondfoot{
+    margin: 4rem 0 7rem 0;
+    
+}
+#chick{
+    width: 70%;
+    margin: 0 0 1rem 5rem;
+    
+    
+    
+}
+
+#chick p{
+    margin: 1rem 0 0 0;
+}
+
+#chick a{
+    color: rgb(220, 220, 220);
+    font-size: 14px;
+    margin: 1rem 0 0 0;
+}
+#chick2{
+    font-size: 14px;
+    margin: 2.4rem 0 0 -3rem;
+    color: #d1d0d0;
+    line-height: 1.8rem;
+}
+#chick a:hover{
+     color: rgb(107, 135, 240);
+}
+
+#bird{
+    margin: 0 0 0 13rem;
+    
+}
+
+#foot p:hover{
+    cursor: pointer;
+    color: rgb(107, 135, 240);
+}
+
+
+
+
+
+
+
+
+}
+
+@media only screen and (min-width:320px) and (max-width:480px){
+        #home{
+    width: 100%;
+    height: 12rem;
+    background-color: transparent;
+    color: white;
+}
+
+#fish{
+    height: var(--header-height);
+    width: 100%;
+    background-color: transparent;
+    font-family: "Inter",sans-serif;
+    align-items: center;
+    display: flex;
+    justify-content: center;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 1000;
+
+}
+
+#pas{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 90%;
+    margin: 0 auto;
+    font-size: 0.8rem;
+}
+
+#left-nav{
+    min-width: 13%;
+    height: auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    
+    
+    
+
+}
+#topper a{
+    text-decoration: none;
+    color: white;
+    font-size: 1.6rem;
+}
+#logo{
+    font-size: 1.6rem;
+}
+#left-nav button{
+    min-height: 2.1rem;
+    border-radius: 1.6rem;
+    min-width: auto;
+    padding: 0.4rem 0.9rem;
+    font-size: 1rem;
+    background: transparent;
+    border: 0.1px solid white;
+    color: rgb(212, 211, 211);
+    transition: 0.4s ease-in;
+    display: none; /* keep hidden on smallest breakpoint */
+}
+
+
+#left-nav button:hover{
+    min-height: 2.1rem;
+    border-radius: 0.5rem;
+    width: 60%;
+    font-size: 1.1rem;
+    background: rgb(250, 249, 249);
+    border: 0.1px solid white;
+    cursor: pointer;
+    color: rgb(10, 10, 10);
+}
+
+.menu{
+    font-size: 32px;
+    width: 23%;
+    margin-bottom: 0.5rem;
+    display: inline-block;
+    transform: scale(1.2, 1);
+    cursor: pointer;
+    
+}   
+
+#content{
+    width: 82%;
+    margin: 0 auto;
+    font-family: "Inter",sans-serif;
+    color: white;
+}
+
+#tex{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 80%;
+    height: 1rem;
+    line-height: 1.5rem;
+    
+}
+.fir{
+    display: none;
+}
+
+#tex a{
+    color: rgb(231, 231, 231);
+    text-decoration: none;
+}
+
+#tex a:hover{
+    color: rgba(38, 131, 252, 0.945) ;
+    cursor: pointer;
+}
+
+#tex span{
+    margin-left: 4rem;
+    margin-right: 0.8rem;
+    
+    
+}
+#tex-s{
+    color: rgb(164, 164, 164);
+    letter-spacing: 4.3px;
+    margin: 2.6rem 0 0 0;
+    font-size: 1.1rem;
+    line-height: 1.6rem;
+}
+
+#tex-t{
+    width: 90%;
+    font-size: 2.5rem;
+    margin: 1.3rem 0 0 0;
+    line-height: 2.5rem;
+    
+}
+#tex-t span{
+    color:rgba(49, 138, 254, 0.945) ;
+}
+
+#pic{
+    
+    margin-top: 4rem ;
+    height: auto;
+    align-items: center;
+}
+
+#pic1{
+    width: 100%;
+    height: 18rem;
+    margin-bottom: 1.5rem;
+}
+
+#pic1 img{
+    width: 100%;
+    height: 100%;
+    border-radius: 0.5rem;
+}
+
+#pic2{
+    
+    height: 10rem;
+    margin: 0 auto;
+    width: 100%;
+    
+    
+}
+
+#pic2-ch1{
+    height: 10rem;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+     
+}
+
+#pic2-ch1 img{
+    width: 100%;
+    height: 100%;
+    transform: rotate(25deg) scale(1.5, 1.5);
+    
+    
+}
+
+#pic2-ch2{
+    height: 8.5rem;
+    width: 100%;
+     margin-top: 2.2rem;
+     display: none;
+     
+}
+
+#pic2-ch2 img{
+    width: 100%;
+    height: 100%;
+    border-radius: 0.5rem;
+}
+
+#pic3{
+    width: 23.6%;
+    height: 19rem;
+    display: none;
+    
+}
+#pic3 img{
+    width: 100%;
+    height: 100%;
+    border-radius: 0.5rem;
+}
+
+#rea{
+    width: 95%;
+    margin-top: 6rem;
+    font-size: 1.2rem;
+    line-height: 1.7rem;
+    
+    
+}
+
+
+#mini{
+    width: 100%;
+    height: auto;
+    align-items: center;
+    margin-top: 4rem;
+}
+
+#para{
+    width: 85%;
+    margin: 0 auto;
+}
+.larg{
+    font-size: 1.4rem;
+    width: 100%;
+    line-height: 2rem;
+    margin: 0.2rem 0 0 0;
+
+}
+
+.larg-p{
+    margin: 0.7rem 0 0 0;
+    font-size: 1.1rem;
+    line-height:1.4rem ;
+}
+
+#mini1{
+    height: 22rem;
+    width: 100%;
+    border-radius: 0.5rem;
+    background: rgb(22, 22, 22);
+    
+   
+}
+
+#mini1 span{
+    font-size: 5rem;
+    color:rgba(38, 131, 252, 0.945) ;
+}
+#mini1 button, #mini2 button, #mini3 button {
+    margin: 1.8rem 0 0 0;
+    height:2rem;
+    font-family: "Inter", sans-serif;
+    font-size: 1rem;
+    width:60% ;
+    border-radius: 1rem;
+    color: white;
+    background: black;
+    border: 1px solid white;
+    transition: 0.2s ease-in;
+}
+
+#mini1 button:hover, #mini2 button:hover, #mini3 button:hover{
+    cursor: pointer;
+    border-radius: 0.5rem;
+    background: rgba(255, 255, 255, 0.235);
+}
+#mini1 a, #mini2 a, #mini3 a{
+    text-decoration: none;
+    color: white;
+}
+
+#mini2{
+    height: 25rem;
+    width: 100%;
+    border-radius: 0.5rem;
+    background: rgb(22, 22, 22);
+    margin: 1rem 0 0 0;
+}
+
+#mini2 span{
+    font-size: 5rem;
+    color:rgba(38, 131, 252, 0.945) ;
+}
+
+
+
+#mini3{
+    height: 25rem;
+    width: 100%;
+    border-radius: 0.5rem;
+    background: rgb(22, 22, 22);
+    margin: 1rem 0 0 0;
+}
+
+#mini3 span{
+    font-size: 5rem;
+    color:rgba(38, 131, 252, 0.945) ;
+}
+
+#prisca{
+    width: 100%;
+    margin-top: 12rem;
+}
+
+.read{
+    font-size: 2.3rem;
+    width: 100%;
+}
+.hood{
+    font-size: 1rem;
+    width: 102%;
+    margin: 1.3rem 0 0 0;
+    line-height: 1.4rem;
+
+}
+
+
+
+#tube{
+    width: 100%;
+    height: auto;
+    margin:3rem 0 0 0;
+    
+}
+
+#tubech1{
+    
+    margin: 0 0 1.4rem 0;
+
+}
+
+#tubech2{
+    
+     margin: 0 0 1.3rem 0;
+}
+
+#tubech1 span, #tubech2 span{
+    font-size: 6rem;
+    color:rgba(38, 131, 252, 0.945) ;
+}
+
+.grt, .gry{
+    font-size: 1.3rem;
+    width: 101%;
+    font-weight: 400;
+    line-height: 2rem;
+
+}
+
+.grt1, .grty2{
+    font-size: 1rem;
+    width: 100%;
+    margin: 1.1rem 0 0 0;
+    line-height: 1.5rem;
+}
+
+
+
+#blue{
+    height: 18rem;
+    border-radius: 0.5rem;
+    background-color: rgba(49, 139, 255, 0.945);
+    margin: 6rem 0 0 0;
+    border: 0.1rem solid transparent;
+    width: 100%;
+   
+    
+    
+}
+
+#blue1{
+    height:auto;
+    width: 82%;
+    margin: 0 auto;
+    
+    
+}
+
+.tit{
+    font-size: 2.1rem;
+    margin: 2rem 0 1rem 0;
+}
+.tit1{
+    font-size: 0.9rem;
+    color: whitesmoke;
+    font-weight: 200;
+}
+
+
+
+.bluebttn{
+    min-height: 1.9rem;
+    border-radius: 1.6rem;
+    min-width: 44%;
+    font-size: 0.9rem;
+    background: transparent;
+    border: 0.1px solid rgb(248, 248, 248);
+    color: white ;
+    transition: 0.4s ease-in;
+    margin: 0 0 0 1.8rem;
+    
+
+}
+
+
+.bluebttn:hover{
+    min-height: 2.2rem;
+    border-radius: 0.5rem;
+    width: 44%;
+    font-size: 1.1rem;
+    background: rgba(250, 249, 249, 0.073);
+    border: 0.1px solid white;
+    cursor: pointer;
+    color: white;
+
+
+}
+
+#blue2{
+    height:auto ;
+    width: 100%;
+    margin: 2rem auto;
+    
+}
+
+#larf{
+    width:100%;
+    margin: 3rem  0 1rem 0;
+}
+
+#frog{
+    margin: 0 auto;
+}
+.emma{
+    font-size: 2.4rem;
+}
+
+.faq-section {
+  max-width: 100%;
+  margin: 5rem auto;
+  font-family: Arial, sans-serif;
+  
+}
+
+.faq {
+  
+  
+ 
+ border-radius: 6px;
+ padding: 15px;
+ cursor: pointer;
+ margin-bottom: 15px;
+ background:#3b3a3a28;
+ box-shadow: 0 2px 6px rgba(0 0 0 0.08);
+
+ overflow: hidden;
+ 
+  
+  
+}
+
+.faq-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 4.2rem;
+  padding: 0 15px;
+  cursor: pointer;
+
+  
+  
+  
+}
+
+.faq-header p{
+    line-height: 1.2rem;
+    margin: 2rem 0 2rem 0;
+}
+
+.arrow {
+  transition: transform 0.3s ease;
+  font-size: 1rem;
+  color:rgba(38, 131, 252, 0.945) ;
+  margin: 0 0 0 1rem;
+}
+
+.faq-content {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.4s ease, opacity 0.3s ease;
+  color: #fbfafa;
+  padding:  0 15px; /* no padding when hidden */
+  opacity: 0;
+  padding: 0 15px;
+  width: 93%;
+  font-size: 16px;
+  line-height: 1.3rem;
+  
+  
+  
+  
+}
+
+.faq-content p {
+    margin: 10px 0;
+    color: #fbfafa;
+}
+
+.faq.active .faq-content {
+ opacity: 1;
+ max-height: 200px;
+}
+
+.faq.active .arrow {
+  transform: rotate(180deg); /* ▼ rotates to ▲ */
+}
+
+
+#pro{
+    width: 100%;
+    align-items: center;
+}
+
+#pro1{
+    font-size: 2.2rem;
+    width: 100%;
+}
+#pro2{
+    font-size: 1rem;
+    width: 100%;
+    line-height: 1.4rem;
+    margin-top: 1rem;
+}
+
+
+#port{
+    margin: 3rem 0 0 0;
+}
+
+#port-pa{
+width: 100%;
+align-items: center;
+}
+
+#pa1, #pa2, #pa3{
+
+    width: 100%;
+    height: 11rem;
+    
+    border-radius: 0.5rem;
+    margin-top: 3rem;
+}
+
+
+#pa1 img{
+    width: 100%;
+    height: 100%;
+    border-radius: 0.5rem;
+}
+
+#pa1 a{
+    color: white;
+    text-decoration: none;
+    font-size: 1.2rem;
+    margin: 2rem 0 0 0;
+}
+
+#pa1 a:active{
+    color: white ;
+    cursor: pointer;
+    text-decoration: underline;
+}
+
+#pa2 img{
+    width: 100%;
+    height: 100%;
+    border-radius: 0.5rem;
+}
+
+#pa2 a{
+    color: white;
+    text-decoration: none;
+    font-size: 1.1rem;
+    margin: 2rem 0 0 0;
+}
+
+#pa2 a:active{
+    color: white ;
+    cursor: pointer;
+    text-decoration: underline;
+}
+
+#pa3 img{
+    width: 100%;
+    height: 100%;
+    border-radius: 0.5rem;
+}
+
+#pa3 a{
+    color: white;
+    text-decoration: none;
+    font-size: 1.1rem;
+    margin: 2rem 0 0 0;
+}
+
+#pa3 a:active{
+    color: white ;
+    cursor: pointer;
+    text-decoration: underline;
+}
+
+#teem{
+    margin: 7rem 0 0 0;
+    width: 100%;
+}
+
+#much{
+    width: 100%;
+    margin: 0 auto;
+}
+
+#slap{
+    width:100%;
+    font-size: 2.2rem;
+    margin: 0 0 1.2rem 0;
+}
+
+#pay1{
+    width: 100%;
+    line-height: 1.4rem;
+    font-size: 1.1rem;
+
+}
+
+#crop{
+    color: #fbfafa;
+
+}
+.job{
+    margin: 0.4rem 0 0.4rem 0;
+    color: #8b8a8a;
+}
+
+ .scroll-container {
+      width: 100%;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      background: #00000000;
+      padding: 20px 0;
+      margin: 9rem  0 0 0;
+      height: 20rem;
+    }
+
+           #crop img{
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        border-radius: 12px;
+    } 
+
+    .scroll-content {
+      display: flex;
+      animation: scroll-right 10s linear infinite;
+      color: #fbfafa
+    }
+
+    
+
+    .scroll-content #crop {
+      width: 320px;
+     /* responsive sizing */
+      height: 12.2rem;
+      margin-right: 30px;
+      border-radius: 12px;
+      
+    }
+
+    @keyframes scroll-right {
+      from {
+        transform: translateX(-93%);
+      }
+      to {
+        transform: translateX(1.9%);
+      }
+    }
+
+    /* Make it slower or faster depending on screen width */
+    @media (max-width: 768px) {
+      .scroll-content {
+        animation-duration: 32s;
+      }
+    }
+
+    @media (min-width: 1200px) {
+      .scroll-content {
+        animation-duration: 20s;
+      }
+    }
+
+
+        #logotxt{
+        width: 100%;
+        height: auto;
+        margin: 12rem 0 0 0;
+    }
+
+    #war{
+        width: 100%;
+        margin: 0 auto;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    #war h1 {
+      
+      font-size: 72px;
+      letter-spacing: 0.2rem;
+      text-transform: uppercase;
+      color: white; /* base gray color */
+      position: relative;
+      overflow: hidden;
+    }
+
+    #war h1::before {
+      content: attr(data-text);
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(
+        to right,
+        transparent 0%,
+        rgb(246, 238, 192) 40%,
+        
+        transparent 100%
+      );
+      background-size: 200% 100%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: shine 6s linear infinite alternate;
+    }
+
+    @keyframes shine {
+      0% { background-position: 200% 0; }
+     
+    }
+ #foottop{
+        
+    display: none;
+
+}
+#bish{
+    margin: 7rem 0 0 0;
+    width: 100%;
+    height: 55rem;
+    border-bottom: 1px solid rgb(125, 124, 124);
+    box-shadow: 0px 0px 5px 5px rgb(125, 124, 124);
+    
+}
+
+#bishtop1{
+    
+    width: 100%;
+    height: auto;
+    
+}
+.sure{
+    margin: 4rem 0 0 0;
+}
+
+.bread{
+    margin: 4rem 0 0 0;
+}
+
+.catch{
+    margin: 4rem 0 0 0;
+}
+#bishop{
+    width: 100%;
+    height: auto;
+   
+}
+.rail{
+    font-size: 1.1rem;
+    letter-spacing: 0.2rem;
+    color: #8b8a8a;
+    margin-bottom: 2.5rem;
+}
+.rail:hover{
+     color: #8b8a8a;
+}
+
+
+#bishop p{
+    font-size: 1.1rem;
+    margin:0 0 0.5rem 0;
+    line-height: 1.7rem;
+}
+
+#secondfoot{
+    margin: 4rem 0 7rem 0;
+    
+}
+#chick{
+    width: 70%;
+    margin: 0 0 1rem 0;
+    
+    
+    
+}
+
+#chick p{
+    margin: 1rem 0 0 0;
+}
+
+#chick a{
+    color: rgb(220, 220, 220);
+    font-size: 14px;
+    margin: 1rem 0 0 0;
+}
+#chick2{
+    font-size: 14px;
+    margin: 2.4rem 0 0 0;
+    color: #d1d0d0;
+    line-height: 1.8rem;
+}
+#chick a:hover{
+     color: rgb(107, 135, 240);
+}
+
+#bird{
+    margin: 0 0 0 0;
+    
+}
+
+#foot p:hover{
+    cursor: pointer;
+    color: rgb(107, 135, 240);
+}
+
+
+
+
+}
