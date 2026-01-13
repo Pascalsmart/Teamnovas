@@ -20,88 +20,6 @@ body{
     -webkit-font-smoothing:antialiased;
     -moz-osx-font-smoothing:grayscale;
 }
-
-/* Base responsive helpers */
-img, picture, video {
-    max-width: 100%;
-    height: auto;
-    display: block;
-}
-
-/* Make common flex containers wrap to avoid overflow on narrow screens */
-#pic, #mini, #tube1, #tube2, #port-pa {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--gutter);
-}
-
-/* Keep the horizontal scrolling carousel behavior for the team/project scroller */
-.scroll-content {
-    display: flex;
-    flex-wrap: nowrap; /* keep items on one line so animation scroll works */
-    gap: var(--gutter);
-    align-items: center;
-}
-
-/* Respect user preference for reduced motion */
-@media (prefers-reduced-motion: reduce) {
-    .scroll-content {
-        animation: none !important;
-    }
-}
-
-/* Use a content width variable so it's easier to tune globally */
-#content{
-    width: var(--content-width);
-    margin: 0 auto;
-}
-
-/* Reduce header height on very small screens */
-@media (max-width: 480px){
-  :root{ --header-height: 4rem; }
-}
-@media only screen and (min-width:1601px){
-
-    #home{
-    width: 100%;
-    height: 15.3rem;
-    background-color: transparent;
-    color: white;
-}
-
-#fish{
-    height: var(--header-height);
-    width: 100%;
-    background-color: transparent;
-    font-family: "Inter",sans-serif;
-    align-items: center;
-    display: flex;
-    justify-content: center;
-    position: fixed;
-    top: 0;
-    left: 0;
-    z-index: 1000;
-
-}
-
-#pas{
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    width: 95%;
-    margin: 0 auto;
-    font-size: 1.1rem;
-}
-
-#left-nav{
-    min-width: 22%;
-    height: auto;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    
-
-}
 #topper a{
     text-decoration: none;
     color: white;
@@ -484,24 +402,550 @@ img, picture, video {
     width: 30%;
 }
 
-#larf{
-    width:100%;
-    margin: 3rem  0 1rem 0;
+/* Contact & Pricing styles */
+#contact{
+    /* make the contact section full-width and neutral */
+    margin: 4rem 0 0 0;
+    padding: 3rem 2.4rem;
+    border-radius: 0; /* full-bleed style */
+    background: whitesmoke;
+    border: none;
+    color: #0b0b0b;
+    width: 100%;
+    max-width: none;
 }
 
-#frog{
-    margin: 0 auto;
+.contact-inner{
+    display: flex;
+    flex-direction: column; /* stack blocks vertically */
+    gap: 2rem;
+    align-items: stretch;
 }
-.emma{
-    font-size: 5.5rem;
+.contact-left{
+    width: 100%;
+    padding: 1.2rem;
+    background: transparent; /* keep the block neutral */
+    border: none;
+    border-radius: 0.25rem;
+    color: #0b0b0b;
+}
+.contact-left h2{
+    font-size: 1.6rem;
+    margin-bottom: 0.8rem;
+}
+.team-voice{
+    color: rgba(255,255,255,0.95);
+    line-height: 1.8rem;
+    margin-bottom: 1rem;
+    font-size: 1.05rem;
+}
+.contact-list{
+    margin-top: 1rem;
+    list-style: none;
+    color: rgba(255,255,255,0.82);
+    padding-left: 1rem;
+}
+.contact-list li{margin-bottom:0.5rem}
+
+.contact-right{
+    width: 100%;
+    padding: 1.2rem;
+    background: transparent; /* keep neutral */
+    border: none;
+    border-radius: 0.25rem;
+    color: #0b0b0b;
+}
+.pricing{
+    margin-bottom: 1.6rem;
+}
+.pricing h3{
+    margin-bottom: 1rem;
+}
+.pricing-grid{
+    display: grid;
+    grid-template-columns: 1fr; /* stack pricing cards vertically */
+    gap: 1rem;
+}
+.pricing-card{
+    padding: 0; /* inner spacing handled by .pricing-card-inner */
+    border-radius: 0.8rem;
+    background: #fff; /* make pricing cards light */
+    border: 1px solid rgba(0,0,0,0.04);
+    overflow: hidden;
+    min-height: 320px; /* enforce card height */
+    position: relative;
+    display:flex; flex-direction:column;
 }
 
-   .faq-section {
-  max-width: 100%;
-  margin: 5rem auto;
-  font-family: Arial, sans-serif;
-  
+/* Alternate pricing card colors to add variety and focus */
+.pricing-card:nth-child(odd){
+    /* keep subtle variation */
+    background: #fff;
 }
+.pricing-card:nth-child(even){ background: #fff }
+.pricing-card h4:before{ content: ""; display:inline-block; margin-right:0.5rem }
+.price{ font-size: 1.4rem; color: rgba(38,131,252,0.98); font-weight:800 }
+.price-desc{ color: rgba(255,255,255,0.82); margin-top:0.3rem }
+.contact-hero{ max-width:1100px; margin: 3rem auto 1.6rem; text-align: center; }
+.contact-hero{ max-width:1200px; margin: 3rem auto 1.6rem; text-align: left; }
+.contact-hero h1{ font-size: 4.6rem; line-height:1; margin-bottom: .6rem; letter-spacing: -1px }
+.contact-hero .hero-sub{ color: rgba(255,255,255,0.92); font-size:1.05rem; margin-bottom:1.2rem; max-width:560px }
+
+/* two-column hero like the reference video */
+.hero-grid{ display:grid; grid-template-columns: 1fr 420px; gap: 2.4rem; align-items:center }
+.hero-copy{ padding-right: 1rem }
+.hero-media img{ width:100%; height:100%; max-height:420px; object-fit:cover; border-radius:12px; box-shadow: 0 12px 40px rgba(2,2,8,0.18) }
+.hero-ctas{ margin-top:1.4rem; display:flex; gap:0.9rem; align-items:center }
+.primary-cta{ display:inline-block; padding:0.8rem 1.4rem; background:#0b0b0d; color:white; border-radius:999px; text-decoration:none; font-weight:700; box-shadow:0 10px 30px rgba(2,2,8,0.12) }
+.outline-cta{ display:inline-block; padding:0.6rem 1rem; border-radius:999px; background:transparent; color:white; border:1px solid rgba(0,0,0,0.1); text-decoration:none }
+
+@media (max-width: 900px){
+    .hero-grid{ grid-template-columns: 1fr; gap: 1.2rem }
+    .hero-media img{ max-height:280px }
+    .contact-hero h1{ font-size: 2.6rem }
+    .hero-ctas{ flex-direction:row }
+}
+
+/* Contact options (three cards) */
+.contact-options{ margin: 2.6rem auto; max-width:1200px }
+.options-grid{ display:grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem }
+.info-card{ background: rgba(255,255,255,0.96); color: #0b0b0d; border-radius:12px; padding: 2.2rem 1.8rem; box-shadow: 0 6px 18px rgba(2,2,8,0.04); min-height: 220px; display:flex; flex-direction:column; justify-content:space-between }
+.card-icon{ width:48px; height:48px; display:flex; align-items:center; justify-content:center; margin-bottom: 0.6rem }
+.info-card h4{ margin: 0 0 0.6rem 0; font-size:1.6rem }
+.info-card .card-desc{ color: rgba(7,7,7,0.6); line-height:1.6; margin-bottom: 1.2rem }
+.info-card .card-cta{ display:inline-block; padding:0.6rem 1rem; border-radius:999px; background:transparent; border:1px solid rgba(7,7,7,0.06); color: #0b0b0d; text-decoration:none; font-weight:600 }
+.info-card .card-cta:hover{ transform: translateY(-4px); box-shadow: 0 18px 40px rgba(2,2,8,0.06) }
+
+@media (max-width: 900px){
+    .options-grid{ grid-template-columns: 1fr }
+    .info-card{ padding: 1.6rem }
+}
+
+/* subtle entry for the cards */
+.contact-options.animate-on-scroll{ opacity: 0; transform: translateY(8px); transition: opacity .5s ease, transform .5s ease }
+.contact-options.animate-on-scroll.is-visible{ opacity: 1; transform: none }
+
+/* Full-bleed contact form (final section) */
+.contact-bleed{ background: #f5f5f5; color: #0b0b0b; padding: 4rem 0; }
+.contact-bleed-inner{ max-width:1200px; margin: 0 auto; display:grid; grid-template-columns: 1fr 420px; gap: 3rem; align-items:start; padding: 0 1.2rem }
+.contact-bleed-form h2{ font-size:3.6rem; margin-bottom:1.2rem }
+.bleed-form input[type="text"], .bleed-form input[type="email"], .bleed-form textarea{ width:100%; padding: 1rem 1.1rem; border-radius: 10px; border: 1px solid rgba(0,0,0,0.12); background: #ffffff; color: #0b0b0b; margin-bottom:1rem; font-size:1rem; box-shadow: inset 0 2px 8px rgba(0,0,0,0.04) }
+.bleed-form input::placeholder, .bleed-form textarea::placeholder{ color: rgba(0,0,0,0.45) }
+.bleed-form textarea{ min-height:240px; resize:vertical }
+.captcha-row{ display:flex; align-items:center; gap:1rem; margin-bottom:1rem }
+.recaptcha-placeholder{ display:flex; align-items:center; gap:0.6rem; background: #ffffff; color:#111; padding:0.4rem 0.7rem; border-radius:6px; border: 1px solid rgba(0,0,0,0.08) }
+.recaptcha-placeholder input{ width:18px; height:18px }
+.recaptcha-brand{ color: rgba(0,0,0,0.75); font-size:0.85rem }
+.bleed-actions{ display:flex; align-items:center; gap:1rem }
+.contact-bleed .submit-btn{ background: #0b0b0b; color: #ffffff; padding:0.75rem 1.2rem; border-radius:8px }
+.bleed-desc{ color: rgba(0,0,0,0.9); line-height:1.8; max-width:360px }
+.bleed-contact{ margin-top:2.2rem; color: rgba(0,0,0,0.9); font-weight:600 }
+.bleed-contact a{ color: rgba(0,0,0,0.95); text-decoration: none }
+.bleed-socials{ margin-top:1.4rem; display:flex; gap:0.8rem }
+.bleed-socials .social{ display:inline-flex; align-items:center; justify-content:center; width:36px; height:36px; border-radius:6px; background: rgba(0,0,0,0.04) }
+
+@media (max-width: 900px){
+    .contact-bleed-inner{ grid-template-columns: 1fr; }
+    .contact-bleed-form h2{ font-size:2.4rem }
+    .bleed-form textarea{ min-height:180px }
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce){
+    .contact-bleed{ transition:none }
+}
+
+    /* Utility: visually hidden for accessibility */
+    .visually-hidden{ position:absolute !important; height:1px; width:1px; overflow:hidden; clip:rect(1px,1px,1px,1px); white-space:nowrap; border:0; padding:0; margin:-1px }
+
+.process{ list-style: none; padding-left: 0; margin-bottom: 1.4rem; color: rgba(0,0,0,0.9);}
+.process li{ margin-bottom: .8rem; line-height: 1.6; position: relative; padding-left: 44px }
+.process li .step-icon{ position:absolute; left:0; top:0; width:36px; height:36px; border-radius:8px; display:flex; align-items:center; justify-content:center; font-size:16px; color: rgba(0,0,0,0.85); background: rgba(0,0,0,0.03); }
+.process li:nth-child(1) .step-icon{ background: rgba(38,131,252,0.12); color: rgba(38,131,252,1) }
+.process li:nth-child(2) .step-icon{ background: rgba(255, 199, 79,0.12); color: rgb(255, 199, 79) }
+.process li:nth-child(3) .step-icon{ background: rgba(102, 187, 106,0.12); color: rgb(102,187,106) }
+.process li:nth-child(4) .step-icon{ background: rgba(156,39,176,0.12); color: rgb(156,39,176) }
+
+/* Ensure client-needs and testimony read as dark text on the contact background */
+.client-needs{ color: rgba(0,0,0,0.9); margin-top: 1rem }
+.client-needs li{ margin-bottom: .6rem }
+.testimony{ color: #0b0b0b; border-left: 4px solid rgba(0,0,0,0.06); padding-left: 1rem; margin-top: 1rem }
+
+/* Entry animations */
+@keyframes fadeUp {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* animate-on-scroll helpers: elements are hidden until JS adds .is-visible */
+.animate-on-scroll{ opacity:0; transform: translateY(10px); transition: opacity .5s ease, transform .5s ease; }
+.animate-on-scroll.is-visible{ opacity:1; transform: none; animation: fadeUp 520ms ease both; }
+
+.process li{ opacity:0; transform: translateY(8px); }
+.process li.is-visible{ opacity:1; transform:none; animation: fadeUp 480ms ease both; }
+.process li:nth-child(1).is-visible{ animation-delay: 0.08s }
+.process li:nth-child(2).is-visible{ animation-delay: 0.18s }
+.process li:nth-child(3).is-visible{ animation-delay: 0.28s }
+.process li:nth-child(4).is-visible{ animation-delay: 0.38s }
+
+.pricing-card{ opacity:0; transform: translateY(10px); }
+.pricing-card.is-visible{ opacity:1; transform:none; animation: fadeUp 520ms ease both; }
+.pricing-card.is-visible:nth-child(1){ animation-delay: 0.09s }
+.pricing-card.is-visible:nth-child(2){ animation-delay: 0.18s }
+.pricing-card.is-visible:nth-child(3){ animation-delay: 0.27s }
+.pricing-card.is-visible:nth-child(4){ animation-delay: 0.36s }
+
+.inquiry{ opacity:1; transform:none; }
+.inquiry.is-visible{ opacity:1; transform:none; animation: fadeUp 600ms ease both; animation-delay: 0.5s }
+
+/* Pricing card hover tilt micro-interaction */
+.pricing-card{
+    transition: transform 260ms cubic-bezier(.2,.9,.2,1), box-shadow 260ms cubic-bezier(.2,.9,.2,1);
+    transform-origin: center bottom;
+}
+.pricing-card:hover{
+    transform: translateY(-8px) rotateX(1deg) scale(1.01);
+    box-shadow: 0 18px 40px rgba(2,2,5,0.35);
+}
+
+/* New styling for image-backed pricing cards like your Card.webp */
+.pricing-card{
+    /* allow each card to set its own background via inline style: --card-bg: url('/path/to/img') */
+    background-image: var(--card-bg, none);
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    position: relative;
+}
+.pricing-card::before{ content: none }
+.pricing-card-inner{ position: relative; z-index: 2; padding: 1.25rem; color: #0b0b0b; display:flex; flex-direction:column; justify-content:flex-start; height:100% }
+
+.pricing-card-media{ width:100%; height:160px; object-fit:cover; display:block }
+.pricing-card img{ display:block }
+.pricing-card-inner h4{ font-size:1.1rem; margin:0 0 0.25rem 0; font-weight:700 }
+.pricing-card-inner .price{ font-size:1.45rem; font-weight:900; color: #fff; margin:0 }
+.pricing-card-inner .price-desc{ color: rgba(255,255,255,0.9); margin-top:0.4rem }
+
+.pricing-card-inner .card-cta{ display:inline-block; padding:0.5rem 0.9rem; border-radius:0.8rem; border:1px solid rgba(255,255,255,0.12); background: rgba(0,0,0,0.18); color: white; font-weight:600; cursor:pointer }
+.pricing-card-inner .card-cta:hover{ transform: translateY(-2px); box-shadow: 0 12px 28px rgba(2,2,8,0.28) }
+
+/* When jumping to the form, briefly highlight it */
+.inquiry.highlight{ animation: highlightPulse 900ms ease both }
+
+/* Focus styles for accessibility */
+.card-cta:focus, .submit-btn:focus, .back-btn:focus, a:focus{ outline: 3px solid rgba(38,131,252,0.22); outline-offset: 3px }
+
+/* Ensure CTAs and buttons are always clearly visible */
+.card-cta{ padding:0.6rem 1rem; border-radius:999px; font-weight:700; display:inline-block; text-decoration:none }
+/* default visible style (usable when adapt detection fails) */
+.card-cta{ background: rgba(255,255,255,0.95); color: #0b0b0b; border: 1px solid rgba(0,0,0,0.06) }
+.card-cta:hover{ box-shadow: 0 12px 30px rgba(2,2,8,0.08); transform: translateY(-2px) }
+
+/* explicit light/dark overrides */
+.pricing-card.light .card-cta{ background: rgba(255,255,255,0.98); color: #0b0b0b; border: 1px solid rgba(0,0,0,0.06) }
+.pricing-card.dark .card-cta{ background: rgba(255,255,255,0.12); color: #fff; border: 1px solid rgba(255,255,255,0.18) }
+
+/* Make sure text inside cards is readable */
+.pricing-card h4, .pricing-card .price, .pricing-card .price-desc{ text-shadow: none }
+
+/* Inputs and borders clearly visible in dark and light contexts */
+.inquiry form input, .inquiry form select, .inquiry form textarea{ border: 1px solid #0b0b0b; background: #ffffff; color: #0b0b0b }
+.inquiry form input::placeholder, .inquiry form textarea::placeholder{ color: rgba(0,0,0,0.45) }
+
+.bleed-form input, .bleed-form textarea{ border: 1px solid #0b0b0b; }
+.bleed-form input::placeholder, .bleed-form textarea::placeholder{ color: rgba(0,0,0,0.45) }
+
+/* For the neutral contact area (now light), ensure labels and links use dark text */
+#contact a, #contact p, #contact h2, #contact h3, #contact h4{ color: rgba(0,0,0,0.95) }
+
+/* Ensure most textual elements inside contact are dark for readability */
+#contact li, #contact label, #contact small, #contact .card-desc, #contact .price-desc{ color: rgba(0,0,0,0.95) }
+
+/* Keep button text colors and CTA styles as defined elsewhere (no global overrides) */
+
+/* On the contact page, keep the header logo text visible */
+.contact-page #topper a, .contact-page #logo{ color: white !important }
+
+/* Also ensure any outline-cta is visible on dark */
+.outline-cta{ border: 1px solid rgba(255,255,255,0.9); color: white }
+.primary-cta{ background: #ffffff; color: #0b0b0b }
+
+/* Generic background-adaptive variables and fallbacks */
+.bg-adapt{ --adapt-text: inherit; --adapt-border: rgba(0,0,0,0.08); }
+.bg-adapt.light{ --adapt-text: #0b0b0b; --adapt-border: rgba(0,0,0,0.12); }
+.bg-adapt.dark{ --adapt-text: #ffffff; --adapt-border: rgba(255,255,255,0.18); }
+
+/* Apply adaptive colors to common elements inside an adaptive container */
+.bg-adapt .pricing-card-inner, .bg-adapt p, .bg-adapt h2, .bg-adapt h3, .bg-adapt h4{ color: var(--adapt-text) }
+.bg-adapt .card-cta{ color: var(--adapt-text); border: 1px solid var(--adapt-border); background: transparent }
+.bg-adapt .card-cta:hover{ box-shadow: 0 12px 30px rgba(0,0,0,0.08) }
+.bg-adapt .inquiry form input, .bg-adapt .inquiry form textarea, .bg-adapt .bleed-form input, .bg-adapt .bleed-form textarea{ border: 1px solid var(--adapt-border); color: var(--adapt-text) }
+.bg-adapt a{ color: var(--adapt-text) }
+
+@media (min-width: 900px){
+    .pricing-grid{ grid-template-columns: repeat(2, 1fr); }
+    .pricing-card{ min-height: 240px }
+}
+
+@media (max-width: 560px){
+    .pricing-card-inner{ padding: 1rem }
+}
+
+/* Header sizing and logo adjustments for small screens */
+@media (max-width: 700px){
+    :root{ --header-height: 4.2rem }
+    #logo{ font-size: 1.6rem }
+    #topper a{ font-size: 1.1rem }
+}
+
+/* Respect reduced motion preference */
+    /* show image before details on small screens */
+    .hero-media{ order:-1 }
+@media (prefers-reduced-motion: reduce){
+    .contact-hero, .process li, .pricing-card, .inquiry{ animation: none !important; opacity: 1 !important; transform: none !important }
+}
+
+/* Canonical CTA button styling (placed last to override duplicates) */
+.bluebttn{
+    display:inline-block;
+    padding: 0.8rem 1.4rem;
+    border-radius: 1.2rem;
+    background: rgba(38,131,252,0.98);
+    color: white;
+    text-decoration: none;
+    border: none;
+    font-weight: 600;
+    box-shadow: 0 8px 22px rgba(38,131,252,0.16);
+    transition: transform 160ms ease, box-shadow 160ms ease, background 160ms ease;
+}
+.bluebttn:hover{ transform: translateY(-3px); box-shadow: 0 18px 40px rgba(2,2,5,0.32); }
+
+/* Homepage special: transparent outline CTA */
+#blue .bluebttn{ background: transparent; border: 0.1px solid rgba(248,248,248,0.9); box-shadow: none; color: white }
+#blue .bluebttn:hover{ background: rgba(250,249,249,0.06); border-color: rgba(255,255,255,0.9); }
+
+/* Navbar: professional header */
+#fish{
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: var(--header-height);
+    display:flex;
+    align-items:center;
+    background: linear-gradient(180deg, rgba(8,8,10,0.6), rgba(8,8,10,0.35));
+    backdrop-filter: blur(6px);
+    z-index: 999;
+    border-bottom: 1px solid rgba(255,255,255,0.03);
+}
+#pas{ width:95%; margin:0 auto; display:flex; align-items:center; justify-content:space-between }
+#topper a{ font-weight:700; letter-spacing:0.4px }
+#left-nav{ display:flex; align-items:center; gap:1rem }
+#home #left-nav .back-link, #home #left-nav .back-btn{ display:none } /* hide only on homepage */
+
+/* Ensure back button/link appears on other pages (e.g., contact.html) */
+#left-nav .back-link, #left-nav .back-btn{ display:inline-block }
+#left-nav button{ background: transparent; border: 1px solid rgba(255,255,255,0.08); color: white; padding:0.45rem 0.9rem; border-radius:1.2rem }
+#left-nav button:hover{ background: rgba(255,255,255,0.04); transform: translateY(-2px) }
+.menu{ font-size:1.6rem; cursor:pointer; color: white }
+
+/* Mobile nav adjustments */
+@media (max-width: 700px){
+    #pas{ width:92% }
+    #left-nav button{ padding:0.35rem 0.7rem; font-size:0.95rem }
+    .menu{ display:inline-block }
+}
+
+@media (min-width: 701px){
+    .menu{ display:none }
+}
+.client-needs{ list-style: disc; margin-left: 1.6rem; margin-bottom: 1.8rem; color: rgba(0,0,0,0.95); line-height:1.9; font-size:1.03rem }
+.testimony{ display:block; margin-top: 1rem; padding: 0.8rem 1rem; background: rgba(0,0,0,0.02); border-left: 4px solid rgba(0,0,0,0.06); color: #0b0b0b }
+
+.back-btn{ display:inline-block; padding: 0.5rem 0.9rem; border-radius: 0.6rem; background: rgba(255,255,255,0.06); color:white; text-decoration:none; border:1px solid rgba(255,255,255,0.06); font-weight:600 }
+.back-btn:hover{ background: rgba(255,255,255,0.09); transform: translateY(-2px) }
+
+/* Make XC jecks logo white and prominent */
+#logo a{ color: #ffffff !important; font-weight:700; text-decoration:none }
+
+.pricing-grid{ gap: 1rem; }
+
+.inquiry{ margin-top: 1rem }
+.inquiry form label{ font-weight:600 }
+.inquiry input, .inquiry select, .inquiry textarea{ background: rgba(255,255,255,0.015); border: 1px solid rgba(255,255,255,0.04) }
+
+/* Make each major contact area clearly separated when stacked */
+.contact-left + .contact-right{ margin-top: 1.2rem }
+
+@media (min-width: 1000px){
+    /* On very wide screens, keep the stacked block feel but allow a two-column layout if desired later */
+    .contact-inner{ max-width: 1100px; margin: 0 auto }
+}
+.small-note{ color: rgba(255,255,255,0.72) }
+
+@media (max-width: 900px){
+    .contact-inner{ flex-direction: column }
+    .contact-left, .contact-right{ width:100%; padding:0 }
+    .contact-hero{ padding: 0 1rem }
+}
+.pricing-card h4{
+    margin-bottom: 0.4rem;
+}
+.price{
+    font-weight: 700;
+    margin-bottom: 0.3rem;
+}
+.pricing-note{
+    margin-top: 0.6rem;
+    font-size: 0.95rem;
+    color: rgba(0,0,0,0.6);
+}
+
+/* reduce the space under the pricing div to the next section to 0.8rem */
+.pricing{ margin-bottom: 0.8rem }
+
+/* Adaptive overlays and text for image-backed cards */
+.pricing-card::after{ content: ""; position:absolute; inset:0; pointer-events:none; transition: background .24s ease, opacity .24s ease }
+.pricing-card.light::after{ background: linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02)); }
+.pricing-card.dark::after{ background: linear-gradient(180deg, rgba(0,0,0,0.36), rgba(0,0,0,0.18)); }
+.pricing-card.light .pricing-card-inner{ color: #0b0b0b }
+.pricing-card.dark .pricing-card-inner{ color: #ffffff }
+.pricing-card.dark .card-cta{ background: rgba(255,255,255,0.08); color: #fff; border-color: rgba(255,255,255,0.12) }
+.pricing-card.light .card-cta{ background: transparent; color: #0b0b0b }
+
+/* Global responsive image rule to avoid overflow */
+img{ max-width: 100%; height: auto; display: block; }
+
+/* Mobile / small-screen fixes: prevent overflow and improve stacking */
+@media (max-width: 900px){
+    /* Hero / gallery adjustments */
+    #tex-t{ width:100%; font-size:2.4rem; line-height:1.25rem }
+    #tex{ width:100%; flex-direction: column; align-items:flex-start; gap:0.6rem }
+    #tex p{ font-size:0.95rem }
+    #pic{ display: block; height: auto; margin-top: 2.4rem }
+    #pic1, #pic2, #pic3{ width:100%; height:auto; margin-bottom: 1rem }
+    #pic1 img, #pic2 img, #pic3 img, #pic2-ch1 img, #pic2-ch2 img{ width:100%; height:auto; object-fit:cover }
+
+    /* Mini cards stacking */
+    #mini{ flex-direction: column; gap: 1rem }
+    #mini1, #mini2, #mini3{ width:100%; height:auto }
+
+    /* Paragraph blocks should collapse on small screens */
+    #para, .larg, .larg-p{ width:100%; padding: 0 0.8rem }
+
+    /* Button and CTA spacing */
+    .bluebttn{ margin: 1.6rem 0 0 0; min-width: auto; width: auto }
+
+    /* Prevent horizontal overflow from large paddings or fixed widths */
+    html, body{ overflow-x: hidden; }
+}
+
+@media (max-width: 560px){
+    /* Tighter spacing for very small screens */
+    :root{ --gutter: 0.6rem }
+    #tex-t{ font-size:1.9rem; line-height:1.2rem }
+    .hero-copy .hero-ctas{ display:flex; flex-direction:column; gap:0.6rem }
+    .hero-media{ margin-top:1rem }
+    .pricing-grid{ gap: 0.8rem }
+    .pricing-card .pricing-card-media{ max-height: 180px; object-fit: cover }
+}
+
+/* Small refinement: ensure pricing images don't stretch cards */
+.pricing-card-media{ width:100%; height:auto; display:block }
+
+.inquiry h3{
+    margin-bottom: 0.8rem;
+}
+.inquiry form label{
+    display:block;
+    margin: 0.5rem 0 0.2rem 0;
+    color: #0b0b0b;
+    font-weight: 600;
+}
+.inquiry form input[type="text"],
+.inquiry form input[type="email"],
+.inquiry form select,
+.inquiry form textarea{
+    width: 100%;
+    padding: 0.75rem 0.9rem;
+    border-radius: 0.45rem;
+    background: #ffffff;
+    border: 1px solid #0b0b0b;
+    color: #0b0b0b;
+    margin-bottom: 0.75rem;
+    outline: none;
+}
+.inquiry form input:focus, .inquiry form textarea:focus, .inquiry form select:focus{
+    box-shadow: 0 6px 18px rgba(38,131,252,0.12);
+    border-color: rgba(38,131,252,0.95);
+}
+.submit-btn{
+    display: inline-block;
+    padding: 0.7rem 1.1rem;
+    border-radius: 1.2rem;
+    background: rgba(38, 131, 252, 0.98);
+    border: none;
+    color: white;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: transform 0.12s ease;
+}
+.submit-btn:hover{ transform: translateY(-2px); }
+.submit-btn[disabled]{ opacity: 0.6; cursor: default; transform: none; }
+.submit-btn.loading{ opacity: 0.9; }
+.submit-btn .btn-spinner{ display:inline-block; width:18px; height:18px; border-radius:50%; border:2px solid rgba(255,255,255,0.18); border-top-color: white; margin-left:0.6rem; vertical-align:middle; visibility:hidden }
+.submit-btn.loading .btn-spinner{ visibility:visible; animation: spin 800ms linear infinite }
+.submit-btn .btn-text{ vertical-align:middle }
+
+@keyframes spin{ to { transform: rotate(1turn) } }
+
+/* Success modal */
+.modal{ position: fixed; inset: 0; display:flex; align-items:center; justify-content:center; background: rgba(4,7,14,0.6); z-index: 2000 }
+.modal[aria-hidden="true"]{ display:none }
+.modal-inner{ background: #0b0b0d; padding: 1.6rem; border-radius: 10px; max-width: 520px; color: white; text-align: center; box-shadow: 0 14px 40px rgba(0,0,0,0.6) }
+.modal-inner h2{ margin-bottom: 0.6rem }
+.modal .modal-actions{ margin-top: 1rem }
+.modal .back-btn{ padding: 0.6rem 0.9rem }
+
+/* brief highlight pulse used when arriving from the homepage */
+@keyframes highlightPulse{ 0%{ transform: translateY(0); box-shadow: none } 50%{ transform: translateY(-6px) scale(1.01); box-shadow: 0 20px 48px rgba(2,2,8,0.36) } 100%{ transform: none; box-shadow: none } }
+.contact-hero.highlight{ animation: highlightPulse 900ms ease both }
+.inquiry-status{
+    margin-top: 0.6rem;
+    font-size: 0.95rem;
+    color: rgba(149, 255, 195, 0.95);
+}
+
+/* Make inquiry submit button stand out on light background */
+.inquiry .submit-btn{ background: #0b0b0b; color: #ffffff }
+
+@media (max-width: 900px){
+    .contact-inner{
+        flex-direction: column;
+    }
+    .contact-left, .contact-right{
+        width: 100%;
+    }
+    .pricing-grid{
+        grid-template-columns: 1fr;
+    }
+}
+
+#fish{
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: var(--header-height);
+    display:flex;
+    align-items:center;
+    /* restore the original dark header used on the hosted site */
+    background: linear-gradient(180deg, rgba(8,8,10,0.6), rgba(8,8,10,0.35));
+    backdrop-filter: blur(6px);
+    z-index: 999;
+    border-bottom: 1px solid rgba(255,255,255,0.03);
+}
+ 
 
 .faq {
   
@@ -839,9 +1283,8 @@ align-items: center;
     display: none;
 }
 
-}
 
-
+@media only screen and (min-width:1201px) and (max-width:1600px){
 @media only screen and (min-width:1201px) and (max-width:1600px){
     
 #home{
@@ -4125,6 +4568,25 @@ align-items: center;
 
 
 
+
+/* Homepage-specific: restore original blue CTA appearance (high-specificity override) */
+#blue .bluebttn{
+    min-height: 2.1rem;
+    border-radius: 1.6rem;
+    min-width: 45%;
+    font-size: 1.1rem;
+    background: transparent;
+    border: 0.1px solid rgb(248, 248, 248);
+    color: white;
+    transition: 0.4s ease-in;
+    margin: 4.7rem 0 0 7.5rem;
+}
+
+#blue .bluebttn:hover{
+    background: rgba(250, 249, 249, 0.073);
+    border: 0.1px solid white;
+    transform: none;
+}
 
 }
 
